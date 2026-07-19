@@ -1,0 +1,14 @@
+{
+  "name": "chess-website",
+  "version": "1.0.0",
+  "description": "Chess educational website (Firebase hosting)",
+  "scripts": {
+    "deploy": "firebase deploy --only hosting",
+    "serve": "firebase serve"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "firebase-tools": "^13.0.0"
+  }
+}
