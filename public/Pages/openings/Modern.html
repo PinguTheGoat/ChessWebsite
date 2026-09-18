@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Modern & Flank Openings | Chess Website</title>
+        <meta name="description" content="Master hypermodern, flank, and offbeat chess openings including the English Opening, King's Indian Attack, Reti, and Polish Opening.">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="../../Styles/footer.css">
+        <link rel="stylesheet" href="../../Styles/pages/video-gallery.css" />
+        <link rel="icon" type="image/png" href="../../assets/icons/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg" />
+        <link rel="shortcut icon" href="../../assets/icons/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="chesswebsitemadebyleb" />
+        <link rel="manifest" href="../../assets/icons/site.webmanifest" />
+    </head>
+<body>
+    <a class="back-btn" href="openings.html" aria-label="Back to Openings"><i class="fa-solid fa-arrow-left"></i> Back</a>
+    <h1 class="heading">MODERN & FLANK OPENINGS</h1>
+    <div class="container">
+        <div class="main-video-container">
+            <video src="../../assets/videos/How to play the English Opening 10-Minute Chess Openings.mp4" loop controls class="main-video"></video>
+            <h3 class="main-vid-title">English Opening</h3>
+        </div>
+        <div class="video-list-container">
+            <div class="list active">
+                <video src="../../assets/videos/How to play the English Opening 10-Minute Chess Openings.mp4" class="list-video"></video>
+                <h3 class="list-title">English Opening</h3>
+            </div>
+            <div class="list">
+                <video src="../../assets/videos/Chess openings - King's Indian Attack.mp4" class="list-video"></video>
+                <h3 class="list-title">King's Indian Attack</h3>
+            </div>
+            <div class="list">
+                <video src="../../assets/videos/Chess Openings- Reti Opening.mp4" class="list-video"></video>
+                <h3 class="list-title">Reti Opening</h3>
+            </div>
+            <div class="list">
+                <video src="../../assets/videos/Kings fianchetto opening.mp4" class="list-video"></video>
+                <h3 class="list-title">King's Fianchetto Opening</h3>
+            </div>
+            <div class="list">
+                <video src="../../assets/videos/Chess Openings- Birds Opening.mp4" class="list-video"></video>
+                <h3 class="list-title">Bird's Opening</h3>
+            </div>
+            <div class="list">
+                <video src="../../assets/videos/Magnus Carlsen Show How To Play Nimzovich Larsen Attack Opening chess.mp4" class="list-video"></video>
+                <h3 class="list-title">Nimzowitsch-Larsen Attack</h3>
+            </div>
+            <div class="list">
+                <video src="../../assets/videos/WIN WITH 1. b4 The Polish Opening.mp4" class="list-video"></video>
+                <h3 class="list-title">Polish Opening (1. b4)</h3>
+            </div>
+            <div class="list">
+                <video src="../../assets/videos/The Grob is TERRIBLE_ Here’s How to Refute This AWFUL Chess Opening! (No BS).mp4" class="list-video"></video>
+                <h3 class="list-title">Grob Opening Refutation</h3>
+            </div>
+            <div class="list">
+                <video src="../../assets/videos/How To Learn & Study Chess Openings.mp4" class="list-video"></video>
+                <h3 class="list-title">How To Study Openings</h3>
+            </div>
+        </div>
+    </div>
+    <script>
+        let videoList = document.querySelectorAll('.video-list-container .list');
+        videoList.forEach(vid =>{
+            vid.onclick = () =>{
+                videoList.forEach(remove =>{remove.classList.remove('active')});
+                vid.classList.add('active');
+                let src = vid.querySelector('.list-video').src;
+                let title = vid.querySelector('.list-title').innerHTML;
+                document.querySelector('.main-video-container .main-video').src = src;
+                document.querySelector('.main-video-container .main-video').play();
+                document.querySelector('.main-video-container .main-vid-title').innerHTML = title;
+            };
+        });
+    </script>
+</body>
+</html>

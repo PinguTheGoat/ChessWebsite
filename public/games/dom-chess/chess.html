@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title></title>
+	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Play 2 Players (Local) | Chess Website</title>
+	<meta name="description" content="Play local offline 2-player chess on the same device. Flip board, capture cemetery, and full chess mechanics.">
 	<link rel="stylesheet" type="text/css" href="chess.css">
-	<link rel="stylesheet" href="../../styles/footer.css">
+	<link rel="stylesheet" href="../../Styles/footer.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 	<link rel="icon" type="image/png" href="../../assets/icons/favicon-96x96.png" sizes="96x96" />
 	<link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg" />
@@ -14,15 +16,19 @@
 	<link rel="manifest" href="../../assets/icons/site.webmanifest" />
 </head>
 <body>
-	<a class="back-btn" href="../../pages/home.html" aria-label="Go back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+	<a class="back-btn" href="../../Pages/home.html" aria-label="Go back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+
+	<div class="local-header">
+		<h2>PASS & PLAY (2 PLAYERS)</h2>
+		<div id="turn-badge" class="turn-badge"><span id="turn">White's Turn</span></div>
+	</div>
+
 <div id="endscene">
 	<p class="winning-sign">white wins</p>
-	<div class="overlay">
-	</div>
+	<div class="overlay"></div>
 </div>
 	
-<br>
-<div style="width:600px;margin:auto;position:relative;">
+<div class="board-wrapper">
 
 	<div id="board">
 		<div id="final" class="odd">
@@ -189,9 +195,9 @@
 	</div>
 </div>
 
-<p id="turn">White's Turn</p>
-<div style="position:absolute;left:20px;bottom:20px;">
-	<button class="flip-board" onclick="boardAnimate()">Flip Board</button>
+<div class="game-controls">
+	<button class="ctrl-btn" onclick="boardAnimate()"><i class="fa-solid fa-arrows-rotate"></i> Flip Board</button>
+	<button class="ctrl-btn restart-btn" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i> Restart Game</button>
 </div>
 
 <script type="text/javascript" src="pieces/Piece.js"></script>
@@ -210,7 +216,7 @@
 		if (board.classList.contains('animate')) {
 			board.classList.remove('animate');
 			board.classList.add('animate-backward');
-			for (element of elements) {
+			for (let element of elements) {
 				element.classList.remove('forward');
 				element.classList.add('backward');
 			}
@@ -218,13 +224,12 @@
 		else{
 			board.classList.remove('animate-backward');
 			board.classList.add('animate');
-			for (element of elements) {
+			for (let element of elements) {
 				element.classList.remove('backward');
 				element.classList.add('forward');
 			}
 		}	
 	}
-		
 </script>
 
 </body>

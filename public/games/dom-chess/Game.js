@@ -1,3 +1,85 @@
+const AudioController = {
+	ctx: null,
+	init() {
+		if (!this.ctx) {
+			const AudioCtx = window.AudioContext || window.webkitAudioContext;
+			if (AudioCtx) this.ctx = new AudioCtx();
+		}
+		if (this.ctx && this.ctx.state === 'suspended') {
+			this.ctx.resume();
+		}
+	},
+	playMove() {
+		this.init();
+		if (!this.ctx) return;
+		try {
+			const osc = this.ctx.createOscillator();
+			const gain = this.ctx.createGain();
+			osc.type = 'triangle';
+			osc.frequency.setValueAtTime(320, this.ctx.currentTime);
+			osc.frequency.exponentialRampToValueAtTime(140, this.ctx.currentTime + 0.08);
+			gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
+			gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+			osc.connect(gain);
+			gain.connect(this.ctx.destination);
+			osc.start();
+			osc.stop(this.ctx.currentTime + 0.08);
+		} catch(e) {}
+	},
+	playCapture() {
+		this.init();
+		if (!this.ctx) return;
+		try {
+			const osc = this.ctx.createOscillator();
+			const gain = this.ctx.createGain();
+			osc.type = 'sawtooth';
+			osc.frequency.setValueAtTime(180, this.ctx.currentTime);
+			osc.frequency.exponentialRampToValueAtTime(60, this.ctx.currentTime + 0.12);
+			gain.gain.setValueAtTime(0.35, this.ctx.currentTime);
+			gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
+			osc.connect(gain);
+			gain.connect(this.ctx.destination);
+			osc.start();
+			osc.stop(this.ctx.currentTime + 0.12);
+		} catch(e) {}
+	},
+	playCheck() {
+		this.init();
+		if (!this.ctx) return;
+		try {
+			const osc = this.ctx.createOscillator();
+			const gain = this.ctx.createGain();
+			osc.type = 'sine';
+			osc.frequency.setValueAtTime(587.33, this.ctx.currentTime);
+			osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.15);
+			gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+			gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.18);
+			osc.connect(gain);
+			gain.connect(this.ctx.destination);
+			osc.start();
+			osc.stop(this.ctx.currentTime + 0.18);
+		} catch(e) {}
+	},
+	playGameOver() {
+		this.init();
+		if (!this.ctx) return;
+		try {
+			const now = this.ctx.currentTime;
+			[523.25, 659.25, 783.99].forEach((freq, idx) => {
+				const osc = AudioController.ctx.createOscillator();
+				const gain = AudioController.ctx.createGain();
+				osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+				gain.gain.setValueAtTime(0.25, now + idx * 0.12);
+				gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.22);
+				osc.connect(gain);
+				gain.connect(AudioController.ctx.destination);
+				osc.start(now + idx * 0.12);
+				osc.stop(now + idx * 0.12 + 0.22);
+			});
+		} catch(e) {}
+	}
+};
+
 class Game {
 	constructor(pieces) {
 		this.board   = document.getElementById('board');
@@ -7,6 +89,7 @@ class Game {
 		this.turnSign = document.getElementById('turn');
 		this.clickedPiece = null;
 		this.allowedMoves = null;
+		this.justCaptured = false;
 		this.addEventListeners();
 		this.whiteSematary = document.getElementById('whiteSematary');
 		this.blackSematary = document.getElementById('blackSematary');
@@ -201,12 +284,16 @@ class Game {
 				square.append(clickedPiece.img);
 				this.clearSquares();
 				this.changeTurn();
+				if (!this.justCaptured) {
+					AudioController.playMove();
+				}
+				this.justCaptured = false;
 				if (this.king_checked(this.turn)) {
 					if (this.king_dead(this.turn)) {
 						this.checkmate(clickedPiece.color);
 					}
 					else{
-						// alert('check');
+						AudioController.playCheck();
 					}
 				}
 			}
@@ -218,6 +305,8 @@ class Game {
 	}
 
 	kill(piece) {
+		AudioController.playCapture();
+		this.justCaptured = true;
 		piece.img.parentNode.removeChild(piece.img);
 		piece.img.className = '';
 
@@ -309,6 +398,7 @@ class Game {
 	}
 
 	checkmate(color){
+		AudioController.playGameOver();
 		const endScene = document.getElementById('endscene');
 		endScene.getElementsByClassName('winning-sign')[0].innerHTML = color + ' Wins';
 		endScene.classList.add('show');

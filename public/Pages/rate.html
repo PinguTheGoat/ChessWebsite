@@ -3,7 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Rate</title>
+        <title>Rate This Project | Chess Website</title>
+        <meta name="description" content="Rate your experience on the Chess Website by Lebron Catubao.">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 		<link rel="icon" type="image/png" href="../assets/icons/favicon-96x96.png" sizes="96x96" />
 		<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
@@ -13,11 +14,32 @@
 		<link rel="manifest" href="../assets/icons/site.webmanifest" />
         <style>
             body {
-                background: #e2e1d9;
+                background: #1e1e24;
+                color: #fff;
                 height: 100vh;
                 display: flex;
+                flex-direction: column;
                 justify-content: center;
                 align-items: center;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            .rate-container {
+                background: #2b2b36;
+                padding: 40px 50px;
+                border-radius: 20px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+                text-align: center;
+                max-width: 90vw;
+            }
+            .rate-container h1 {
+                font-size: 2rem;
+                margin-bottom: 10px;
+                color: #ff9800;
+            }
+            .rate-container p.subtitle {
+                color: #aaa;
+                margin-bottom: 25px;
+                font-size: 1rem;
             }
             .back-btn{
                 position: fixed;
@@ -26,27 +48,31 @@
                 display: inline-flex;
                 align-items: center;
                 gap: 8px;
-                padding: 8px 12px;
+                padding: 10px 16px;
                 border-radius: 8px;
-                background: #111;
+                background: #ff5e15;
                 color: #fff;
                 text-decoration: none;
                 font-weight: 600;
-                box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+                box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                transition: transform 0.2s, background 0.2s;
             }
-            .back-btn:hover{ background:#000; }
+            .back-btn:hover{ 
+                background:#e04e0e; 
+                transform: translateX(-2px);
+            }
             .rating {
                 display: inline-block;
                 font-size: 0;
                 position: relative;
                 text-transform: capitalize;
-                padding: 0 50px 8%;
-                color: gray;
+                padding: 0 20px 40px;
+                color: #555;
             }
             label {
                 float: right;
-                padding: 0;
-                font-size: 90px;
+                padding: 0 6px;
+                font-size: 60px;
                 cursor: pointer;
             }
             label::before {
@@ -54,6 +80,11 @@
                 padding-bottom: 8px;
                 display: inline-block;
                 transition: 0.2s;
+                color: #888;
+            }
+            label:hover::before,
+            label:hover ~ label::before {
+                color: #ffb703;
             }
             span {
                 opacity: 0;
@@ -62,25 +93,39 @@
                 bottom: 0;
                 width: 100%;
                 text-align: center;
-                height: 20px;
-                font-size: 2rem;
+                height: 24px;
+                font-size: 1.25rem;
+                font-weight: 600;
                 white-space: nowrap;
                 transition: 0.15s ease-out;
                 pointer-events: none;
-                letter-spacing: -2px;
+                color: #ffb703;
                 transform: translateY(-50%);
             }
             label:hover span {
                 opacity: 1;
                 transform: none;
-                letter-spacing: 0;
             }
             input:checked ~ label::before {
                 content: "\2605";
-                color: orange;
-                filter: drop-shadow(0 0 4px);
-                transform: rotate(.2turn);
-                transition-delay: calc(0.1 * attr(data-idx integer));
+                color: #ffb703;
+                filter: drop-shadow(0 0 6px rgba(255, 183, 3, 0.6));
+            }
+            .thank-you-msg {
+                margin-top: 15px;
+                padding: 12px 20px;
+                background: rgba(76, 175, 80, 0.15);
+                border: 1px solid rgba(76, 175, 80, 0.4);
+                color: #81c784;
+                border-radius: 8px;
+                display: none;
+                font-weight: 600;
+                font-size: 1.05rem;
+                animation: fadeIn 0.3s ease;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(8px); }
+                to { opacity: 1; transform: translateY(0); }
             }
         </style>
     </head>
@@ -89,23 +134,52 @@
         <i class="fa-solid fa-arrow-left"></i>
         Back
     </a>
-    <form>
-        <div class="rating">
-          <input type='radio' hidden name='rate' id='rating-opt5' data-idx='0'>	
-          <label for='rating-opt5'><span>Excellent</span></label>
-     
-          <input type='radio' hidden name='rate' id='rating-opt4' data-idx='1'>
-          <label for='rating-opt4'><span>Good</span></label>
-     
-          <input type='radio' hidden name='rate' id='rating-opt3' data-idx='2'>
-          <label for='rating-opt3'><span>Neutral</span></label>
-     
-          <input type='radio' hidden name='rate' id='rating-opt2' data-idx='3'>
-          <label for='rating-opt2'><span>Bad</span></label>
-     
-          <input type='radio' hidden name='rate' id='rating-opt1' data-idx='4'>
-          <label for='rating-opt1'><span>Worst</span></label>
-        </div>
-     </form>
+    <div class="rate-container">
+        <h1>Rate Your Experience</h1>
+        <p class="subtitle">How would you rate this chess website?</p>
+        <form id="rate-form">
+            <div class="rating">
+              <input type='radio' hidden name='rate' id='rating-opt5' value="5" data-text="Excellent! 🌟">	
+              <label for='rating-opt5'><span>Excellent</span></label>
+         
+              <input type='radio' hidden name='rate' id='rating-opt4' value="4" data-text="Good! 👍">
+              <label for='rating-opt4'><span>Good</span></label>
+         
+              <input type='radio' hidden name='rate' id='rating-opt3' value="3" data-text="Neutral 🙂">
+              <label for='rating-opt3'><span>Neutral</span></label>
+         
+              <input type='radio' hidden name='rate' id='rating-opt2' value="2" data-text="Needs Improvement 🛠️">
+              <label for='rating-opt2'><span>Bad</span></label>
+         
+              <input type='radio' hidden name='rate' id='rating-opt1' value="1" data-text="Worst ⚠️">
+              <label for='rating-opt1'><span>Worst</span></label>
+            </div>
+            <div id="thank-you" class="thank-you-msg"></div>
+        </form>
+    </div>
+
+    <script>
+        const savedRating = localStorage.getItem('chess_website_user_rating');
+        const thankYou = document.getElementById('thank-you');
+
+        if (savedRating) {
+            const input = document.querySelector(`input[name="rate"][value="${savedRating}"]`);
+            if (input) {
+                input.checked = true;
+                thankYou.style.display = 'block';
+                thankYou.innerHTML = `You rated this: <strong>${savedRating} / 5 Stars (${input.getAttribute('data-text')})</strong>. Thanks!`;
+            }
+        }
+
+        document.querySelectorAll('input[name="rate"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const val = e.target.value;
+                const text = e.target.getAttribute('data-text');
+                localStorage.setItem('chess_website_user_rating', val);
+                thankYou.style.display = 'block';
+                thankYou.innerHTML = `Thank you for rating! <strong>${val} / 5 Stars (${text})</strong>`;
+            });
+        });
+    </script>
 </body>
 </html>
