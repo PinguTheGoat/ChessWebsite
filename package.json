@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "Chess educational website (Firebase hosting)",
   "scripts": {
-    "deploy": "firebase deploy --only hosting",
-    "serve": "firebase serve"
+    "dev": "firebase emulators:start --only hosting",
+    "serve": "firebase serve",
+    "preview": "firebase hosting:channel:deploy ui-revamp --expires 7d",
+    "deploy": "firebase deploy --only hosting"
   },
   "author": "",
   "license": "ISC",

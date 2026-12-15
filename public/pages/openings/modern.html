@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern &amp; Flank Openings Theater | Chess Hub</title>
+  <meta name="description" content="Master hypermodern, flank, and offbeat chess openings including the English Opening, King's Indian Attack, Réti, and Polish Opening.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/pages/video-theater.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
+</head>
+<body>
+  <div id="site-header" data-active="openings"></div>
+
+  <main id="main-content" class="page-shell">
+    <div class="site-container" id="video-theater" data-collection="modern">
+      <div class="theater-top">
+        <div>
+          <nav class="theater-breadcrumb" aria-label="Breadcrumb">
+            <a href="/pages/openings/index.html">Openings</a>
+            <span aria-hidden="true">/</span>
+            <span>Modern &amp; Flank</span>
+          </nav>
+          <h1>Modern &amp; Flank Openings</h1>
+          <p>Hypermodern setups, flank attacks, and practical opening study methods.</p>
+        </div>
+        <div class="category-tabs" aria-label="Opening categories">
+          <a href="/pages/openings/index.html" class="category-tab">All Openings</a>
+          <a href="/pages/openings/e4.html" class="category-tab">1. e4</a>
+          <a href="/pages/openings/d4.html" class="category-tab">1. d4</a>
+          <a href="/pages/openings/modern.html" class="category-tab" aria-current="page">Modern &amp; Flank</a>
+        </div>
+      </div>
+
+      <div class="theater-grid">
+        <section class="theater-stage" aria-label="Video player">
+          <div class="video-frame">
+            <video id="theater-video" controls preload="metadata" playsinline></video>
+          </div>
+          <div class="stage-info">
+            <div class="stage-meta-row">
+              <span class="tag tag-forest mono" id="theater-tag">1.c4</span>
+              <span class="tag mono" id="theater-count">1 / 10</span>
+            </div>
+            <h2 id="theater-title">English Opening</h2>
+            <p id="theater-desc">Flexible flank control over d5 with reversed Sicilian structures.</p>
+            <div class="stage-controls">
+              <div class="stage-nav-btns">
+                <button type="button" id="btn-prev-video" class="btn btn-secondary">
+                  <i class="fa-solid fa-backward-step" aria-hidden="true"></i> Prev
+                </button>
+                <button type="button" id="btn-next-video" class="btn btn-secondary">
+                  Next <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+                </button>
+              </div>
+              <label class="autoplay-label">
+                <input type="checkbox" id="toggle-autoplay" checked>
+                Auto-play next lesson
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <aside class="theater-sidebar" aria-label="Lesson playlist">
+          <div class="playlist-search-wrap">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="playlist-search" class="playlist-search" placeholder="Search Modern & Flank..." aria-label="Search lessons">
+          </div>
+          <div class="playlist-list" id="theater-playlist"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/scripts/components/chrome.js" defer></script>
+  <script src="/scripts/data/videos.js" defer></script>
+  <script src="/scripts/video-theater.js" defer></script>
+</body>
+</html>

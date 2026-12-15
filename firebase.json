@@ -1,10 +1,60 @@
 {
   "hosting": {
     "public": "public",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      { "source": "/Pages/home.html", "destination": "/", "type": 301 },
+      { "source": "/Pages/home", "destination": "/", "type": 301 },
+      { "source": "/pages/home.html", "destination": "/", "type": 301 },
+      { "source": "/pages/home", "destination": "/", "type": 301 },
+      { "source": "/Pages/profile.html", "destination": "/pages/profile", "type": 301 },
+      { "source": "/Pages/rate.html", "destination": "/pages/rate", "type": 301 },
+      { "source": "/Pages/openings/openings.html", "destination": "/pages/openings", "type": 301 },
+      { "source": "/Pages/openings/E4.html", "destination": "/pages/openings/e4", "type": 301 },
+      { "source": "/Pages/openings/D4.html", "destination": "/pages/openings/d4", "type": 301 },
+      { "source": "/Pages/openings/Modern.html", "destination": "/pages/openings/modern", "type": 301 },
+      { "source": "/Pages/openings/tournaments.html", "destination": "/pages/tournaments", "type": 301 },
+      { "source": "/Pages/players/Magnus.html", "destination": "/pages/players/magnus", "type": 301 },
+      { "source": "/Pages/players/Hikaru.html", "destination": "/pages/players/hikaru", "type": 301 },
+      { "source": "/Pages/players/Ding.html", "destination": "/pages/players/ding", "type": 301 }
+    ],
+    "headers": [
+      {
+        "source": "/games/chess-ai/engine/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        ]
+      },
+      {
+        "source": "/assets/icons/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        ]
+      },
+      {
+        "source": "/assets/images/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        ]
+      },
+      {
+        "source": "/assets/videos/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=86400" }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      }
     ]
   }
 }

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Profile | Chess Hub</title>
+  <meta name="description" content="Meet Lebron Catubao — Creator of Chess Hub. Built with HTML, CSS, and JavaScript.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/pages/profile.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
+</head>
+<body>
+  <div id="site-header" data-active="profile"></div>
+
+  <main id="main-content" class="page-shell">
+    <div class="site-container">
+      <section class="profile-hero" data-animate="hero">
+        <div>
+          <span class="kicker">Project Creator</span>
+          <h1>I'm Lebron <span>Catubao</span></h1>
+          <p>Originally built as my 11th Grade final project and redesigned into an archival, fast, distraction-free chess hub—powered by Stockfish 19 WASM, local 2-player chess, opening lessons, and grandmaster history.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a href="https://www.facebook.com/lebron.catubao" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-brands fa-facebook" aria-hidden="true"></i> Connect
+            </a>
+            <a href="/pages/rate.html" class="btn btn-secondary">
+              <i class="fa-solid fa-star" aria-hidden="true"></i> Rate This Project
+            </a>
+          </div>
+        </div>
+        <div class="profile-portrait-card">
+          <img src="/assets/images/profilepic.png" alt="Lebron Catubao" class="profile-portrait">
+          <div class="profile-badge-chip">
+            <img src="/assets/icons/vscode-badge.png" alt="">
+            <span>VS Code</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header" data-animate="fade-up">
+        <span class="kicker">Tech Stack</span>
+        <h2 class="section-title">Languages &amp; Core Tools</h2>
+        <p class="section-lead">Built with clean web fundamentals—zero framework lock-in and fast static delivery on Firebase Hosting.</p>
+      </div>
+
+      <section class="stack-grid" data-animate="stagger" aria-label="Languages used">
+        <article class="stack-card">
+          <div class="stack-media">
+            <img src="/assets/images/htmlgif.gif" alt="HTML5 structure animation" loading="lazy">
+          </div>
+          <span class="kicker mono">01 · Structure</span>
+          <h3>HyperText Markup Language (HTML)</h3>
+          <p>Semantic document structure, accessible landmarks, and clean media markup across every page.</p>
+        </article>
+
+        <article class="stack-card">
+          <div class="stack-media">
+            <img src="/assets/images/cssgif.gif" alt="CSS3 styling animation" loading="lazy">
+          </div>
+          <span class="kicker mono">02 · Design System</span>
+          <h3>Cascading Style Sheets (CSS)</h3>
+          <p>Token-driven dark theme, responsive CSS Grid layouts, and hardware-accelerated micro-interactions.</p>
+        </article>
+
+        <article class="stack-card">
+          <div class="stack-media">
+            <img src="/assets/images/jsgif.gif" alt="JavaScript interactivity animation" loading="lazy">
+          </div>
+          <span class="kicker mono">03 · Logic &amp; Engine</span>
+          <h3>JavaScript &amp; Stockfish WASM</h3>
+          <p>Powers the Stockfish 19 Web Worker engine, custom DOM chess rules, Web Audio sound synthesis, and Video Theater.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/scripts/components/chrome.js" defer></script>
+  <script src="/scripts/motion.js" defer></script>
+</body>
+</html>

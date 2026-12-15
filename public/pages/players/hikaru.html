@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hikaru Nakamura Timeline | Chess Hub</title>
+  <meta name="description" content="Explore the career milestones and rapid achievements of American Chess Grandmaster Hikaru Nakamura.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/pages/timeline.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
+</head>
+<body>
+  <div id="site-header" data-active="players"></div>
+
+  <main id="main-content" class="page-shell">
+    <div class="site-container">
+      <section class="player-hero" data-animate="hero">
+        <div class="player-avatar">
+          <img src="/assets/images/Nakamura_Hikaru_(29290269410)_(cropped)_(cropped).jpg" alt="Hikaru Nakamura">
+        </div>
+        <div>
+          <div class="player-meta-pills">
+            <span class="tag tag-forest mono">USA</span>
+            <span class="tag mono">Peak FIDE 2816</span>
+            <span class="tag">5x US Champion</span>
+          </div>
+          <h1>Hikaru Nakamura</h1>
+          <p>American Grandmaster, five-time U.S. Chess Champion, Fischer Random World Champion, and a global pioneer in blitz calculation and online chess education.</p>
+        </div>
+      </section>
+
+      <nav class="player-switcher" aria-label="Switch Grandmaster">
+        <a href="/pages/players/magnus.html" class="player-tab">Magnus Carlsen</a>
+        <a href="/pages/players/hikaru.html" class="player-tab" aria-current="page">Hikaru Nakamura</a>
+        <a href="/pages/players/ding.html" class="player-tab">Ding Liren</a>
+      </nav>
+
+      <section class="timeline" aria-label="Career milestones">
+        <article class="timeline-item left" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">1987</span>
+            <img src="/assets/images/Prodigies_WEB_HIkaru Nakamura.jpg" alt="Hikaru Nakamura early days" loading="lazy" decoding="async">
+            <p>Born December 9, 1987 in Hirakata, Osaka Prefecture, Japan, Hikaru Nakamura moved to the United States with his family at age two.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item right" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">2001</span>
+            <img src="/assets/images/EbEn6dOXQAETsry.jpg" alt="Young Hikaru Nakamura" loading="lazy" decoding="async">
+            <p>He began playing chess at age seven under the guidance of his stepfather, FIDE Master and renowned chess author Sunil Weeramantry, quickly breaking American youth rating records.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item left" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">2004</span>
+            <ul class="timeline-list">
+              <li>Western States Open Champion</li>
+              <li>New York State Champion</li>
+              <li>Decameron International Open Champion</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item right" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">2007</span>
+            <ul class="timeline-list">
+              <li>North American Open Champion</li>
+              <li>Corsica Masters Champion</li>
+              <li>Ciudad de Barcelona Casino Champion</li>
+              <li>Miami International Open Champion</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item left" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">2011</span>
+            <img src="/assets/images/zurich-naka.jpg" alt="Hikaru Nakamura winning Tata Steel 2011" loading="lazy" decoding="async">
+            <p>Hikaru's January 2011 triumph at the prestigious Tata Steel Invitational in Wijk aan Zee—ahead of the world's top four players—was hailed by Garry Kasparov as "the best result by an American since 1895."</p>
+          </div>
+        </article>
+
+        <article class="timeline-item right" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">2015</span>
+            <img src="/assets/images/Nakamura_Hikaru_(29290269410)_(cropped)_(cropped).jpg" alt="Hikaru Nakamura 2015" loading="lazy" decoding="async">
+            <p>Reached No. 2 in the World FIDE ratings at 2816 and No. 1 on the USCF ratings list at 2900, cementing his status among the modern elite.</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/scripts/components/chrome.js" defer></script>
+  <script src="/scripts/motion.js" defer></script>
+</body>
+</html>

@@ -1,27 +1,297 @@
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Welcome | Chess Website</title>
-        <meta name="description" content="Welcome to the Chess Website made by Leb. Explore chess games, AI, openings, and player history.">
-        <link rel="stylesheet" type="text/css" href="Styles/main.css">
-        <link rel="icon" type="image/png" href="assets/icons/favicon-96x96.png" sizes="96x96" />
-        <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
-        <link rel="shortcut icon" href="assets/icons/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
-        <meta name="apple-mobile-web-app-title" content="chesswebsitemadebyleb" />
-        <link rel="manifest" href="assets/icons/site.webmanifest" />
-    </head>
-    <body>
-        <div class="snow"></div>
-        <div class="card">
-            <div class="circle" style="--clr:#41A5EE;">
-                <img src="assets/icons/logo.png" class="logo" alt="Chess logo">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Hub | Play Stockfish 19, Study Openings &amp; Explore Grandmasters</title>
+  <meta name="description" content="Play chess against Stockfish 19 WASM or friends locally, solve classic tactics, study 1.e4, 1.d4, and Modern openings, and explore grandmaster timelines.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/pages/landing.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="site-header" data-active="home" data-hero-dark="true"></div>
+
+  <main id="main-content">
+    <!-- ACT 1: Obsidian 3D Sculptural Hero -->
+    <section class="hero-stage" id="top">
+      <div class="site-container hero-layout">
+        <div>
+          <span class="hero-kicker" data-animate="hero">Issue 01 · Stockfish 19 WASM Engine</span>
+          <h1 class="hero-title" data-animate="hero">
+            The Art of <em>Sixty-Four</em> Squares.
+          </h1>
+          <p class="hero-lead" data-animate="hero">
+            Challenge a full WebAssembly Stockfish 19 engine, test your calculation on classic sacrifices, study 26 opening lessons, and trace the careers of modern world champions.
+          </p>
+          <div class="hero-actions" data-animate="hero">
+            <a href="/games/chess-ai/index.html" class="btn btn-champagne">
+              <i class="fa-solid fa-robot" aria-hidden="true"></i> Challenge Stockfish 19
+            </a>
+            <a href="#live-stage" class="btn btn-dark-outline">
+              Play Live Puzzle <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="hero-meta-strip" data-animate="hero">
+            <div class="hero-meta-item">
+              <strong>3000+ Elo</strong>
+              <span>Stockfish 19 Worker</span>
             </div>
-            <div class="content">
-                <a href="Pages/home.html" target="_self">EXPLORE</a>
+            <div class="hero-meta-item">
+              <strong>36 Videos</strong>
+              <span>Openings &amp; Classics</span>
             </div>
-                <img src="assets/icons/queen.png" class="queen" alt="Chess queen piece">
+            <div class="hero-meta-item">
+              <strong>2 Modes</strong>
+              <span>AI &amp; Pass-and-Play</span>
+            </div>
+          </div>
         </div>
-    </body>
+
+        <div class="hero-3d-frame" id="hero-3d-wrap" data-animate="hero" aria-label="Interactive 3D chess sculpture — drag to orbit">
+          <canvas id="hero-3d-canvas"></canvas>
+          <div class="hero-3d-caption">
+            <span>Staunton Study · Brass &amp; Obsidian</span>
+            <span>Drag to Orbit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: Calm Algebraic Notation Ticker -->
+    <div class="notation-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item"><em>Morphy 1858</em> 16. Qb8+!! Nxb8 17. Rd8#</span>
+        <span class="ticker-item"><em>Carlsen · 2882</em> 1. d4 Nf6 2. c4 e6 3. g3</span>
+        <span class="ticker-item"><em>Sicilian Najdorf</em> 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6</span>
+        <span class="ticker-item"><em>Astana 2023</em> Ding Liren · 17th World Champion</span>
+        <span class="ticker-item"><em>Stockfish 19</em> WebAssembly · Live Principal Variation</span>
+        <span class="ticker-item"><em>Morphy 1858</em> 16. Qb8+!! Nxb8 17. Rd8#</span>
+        <span class="ticker-item"><em>Carlsen · 2882</em> 1. d4 Nf6 2. c4 e6 3. g3</span>
+        <span class="ticker-item"><em>Sicilian Najdorf</em> 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6</span>
+        <span class="ticker-item"><em>Astana 2023</em> Ding Liren · 17th World Champion</span>
+        <span class="ticker-item"><em>Stockfish 19</em> WebAssembly · Live Principal Variation</span>
+      </div>
+    </div>
+
+    <!-- ACT 3: Live Playable Showcase -->
+    <section class="showcase-section" id="live-stage" aria-labelledby="showcase-heading">
+      <div class="site-container">
+        <div class="section-header" data-animate="fade-up">
+          <span class="kicker">Interactive Board</span>
+          <h2 class="section-title" id="showcase-heading">Play History &amp; Openings Right Here</h2>
+          <p class="section-lead">Solve Paul Morphy's famous 1858 Opera House mate-in-two on the board, or step through foundational grandmaster openings.</p>
+        </div>
+
+        <div class="showcase-grid" data-animate="fade-up">
+          <div class="showcase-board-wrap">
+            <div class="showcase-board-bar">
+              <span class="mono" style="font-size:var(--text-xs);color:var(--text-muted);">64-Square Interactive Stage</span>
+              <span id="showcase-status" class="showcase-status mono" aria-live="polite">White to Mate in 2</span>
+            </div>
+            <div id="showcase-board" class="showcase-board" role="region" aria-label="Interactive chessboard"></div>
+          </div>
+
+          <div class="showcase-panel">
+            <div class="showcase-tabs" role="tablist" aria-label="Board lessons">
+              <button type="button" class="showcase-tab is-active" data-showcase-tab="puzzle" role="tab" aria-selected="true">
+                <span>01 · Tactical Puzzle</span>
+                Opera Mate-in-2
+              </button>
+              <button type="button" class="showcase-tab" data-showcase-tab="najdorf" role="tab" aria-selected="false">
+                <span>02 · 1. e4 Theory</span>
+                Sicilian Najdorf
+              </button>
+              <button type="button" class="showcase-tab" data-showcase-tab="qgd" role="tab" aria-selected="false">
+                <span>03 · 1. d4 Theory</span>
+                Queen's Gambit
+              </button>
+            </div>
+
+            <div class="showcase-detail-card">
+              <h3 id="showcase-title">Morphy's Opera Sacrifice (Paris, 1858)</h3>
+              <div id="showcase-moves" class="showcase-moves-box mono">15... Qe6 · Your turn (16. ?)</div>
+              <p id="showcase-note" class="showcase-note">White to move — find the forcing Queen sacrifice to deflect the d7 knight.</p>
+
+              <div class="showcase-controls">
+                <button type="button" id="showcase-hint" class="btn btn-secondary">
+                  <i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Hint
+                </button>
+                <button type="button" id="showcase-prev" class="btn btn-secondary" hidden>
+                  <i class="fa-solid fa-backward-step" aria-hidden="true"></i> Prev
+                </button>
+                <button type="button" id="showcase-auto" class="btn btn-secondary" hidden>
+                  <i class="fa-solid fa-play" aria-hidden="true"></i> Auto
+                </button>
+                <button type="button" id="showcase-next" class="btn btn-secondary" hidden>
+                  Next <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+                </button>
+                <button type="button" id="showcase-reset" class="btn btn-ghost">
+                  <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+                </button>
+                <a id="showcase-cta" href="/games/chess-ai/index.html" class="btn btn-primary" style="margin-left:auto;">
+                  Play Stockfish 19 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: Interactive Split Grandmaster Dossier -->
+    <section class="dossier-section" id="grandmasters" aria-labelledby="gm-heading">
+      <div class="site-container">
+        <div class="section-header" data-animate="fade-up">
+          <span class="kicker">Hall of Greats</span>
+          <h2 class="section-title" id="gm-heading">Grandmaster Dossier</h2>
+          <p class="section-lead">Select a champion to inspect their peak FIDE rating, signature repertoire, and full career timeline.</p>
+        </div>
+
+        <div class="dossier-grid" data-animate="fade-up">
+          <div>
+            <div class="dossier-list">
+              <button type="button" class="dossier-item is-active" data-gm-key="magnus" aria-pressed="true">
+                <span class="dossier-num">01</span>
+                <div>
+                  <strong>Magnus Carlsen</strong>
+                  <span>Norway · 5× World Champion</span>
+                </div>
+                <span class="dossier-rating">2882</span>
+              </button>
+
+              <button type="button" class="dossier-item" data-gm-key="hikaru" aria-pressed="false">
+                <span class="dossier-num">02</span>
+                <div>
+                  <strong>Hikaru Nakamura</strong>
+                  <span>USA · 5× US Champion</span>
+                </div>
+                <span class="dossier-rating">2816</span>
+              </button>
+
+              <button type="button" class="dossier-item" data-gm-key="ding" aria-pressed="false">
+                <span class="dossier-num">03</span>
+                <div>
+                  <strong>Ding Liren</strong>
+                  <span>China · 17th World Champion</span>
+                </div>
+                <span class="dossier-rating">2816</span>
+              </button>
+            </div>
+
+            <div class="dossier-detail">
+              <div class="dossier-detail-top">
+                <span class="hero-kicker" id="gm-dossier-title">Norway · 5× World Champion</span>
+                <span class="dossier-detail-rating" id="gm-dossier-rating">2882</span>
+              </div>
+              <p id="gm-dossier-bio">World No. 1 since July 2011 with the highest recorded rating in history (2882) and a 125-game unbeaten classical streak.</p>
+              <div class="dossier-opening">Signature Repertoire: <strong id="gm-dossier-opening" style="color:#f6f4ef;">Catalan &amp; Sicilian Najdorf</strong></div>
+              <a href="/pages/players/magnus.html" id="gm-dossier-link" class="btn btn-champagne">
+                Explore Full Timeline <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <figure class="dossier-portrait-card">
+            <div class="dossier-portrait-wrap">
+              <img id="gm-dossier-img" src="/assets/images/a5893af6d372dfebc277c6951223fc90--magnus-carlsen-chess-players.jpg" alt="Magnus Carlsen portrait" decoding="async">
+            </div>
+            <figcaption class="dossier-caption">
+              <span id="gm-dossier-name" style="color:#f6f4ef;font-weight:600;">Magnus Carlsen</span>
+              <span class="mono">FIDE Classical Archive</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: Architectural 2x2 Exhibition Index -->
+    <section class="index-section" id="explore" aria-labelledby="index-heading">
+      <div class="site-container">
+        <div class="section-header" data-animate="fade-up">
+          <span class="kicker">Club Directory</span>
+          <h2 class="section-title" id="index-heading">Play, Study &amp; Watch</h2>
+          <p class="section-lead">Every room in the club—built for focused practice without clutter.</p>
+        </div>
+
+        <div class="index-grid" data-animate="stagger">
+          <article class="index-cell">
+            <span class="index-num">01 / ENGINE ARENA</span>
+            <h3>Play vs Stockfish 19</h3>
+            <p>Full WebAssembly Stockfish 19 running in a background Web Worker. Scaled from 800 Elo to 3000+ with live evaluation bar, PV analysis, and Hint mode.</p>
+            <div class="index-links">
+              <a href="/games/chess-ai/index.html" class="btn btn-primary">
+                Launch Arena <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="index-cell">
+            <span class="index-num">02 / OVER THE BOARD</span>
+            <h3>Local Pass &amp; Play</h3>
+            <p>Share one screen for an offline two-player match with legal-move indicators, castling, pawn promotion, captured trays, and 180° board flip.</p>
+            <div class="index-links">
+              <a href="/games/dom-chess/chess.html" class="btn btn-secondary">
+                Open 2P Board <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="index-cell">
+            <span class="index-num">03 / OPENING THEORY</span>
+            <h3>Opening Video Theater</h3>
+            <p>26 structured opening lessons organized into King's Pawn (1. e4), Queen's Pawn (1. d4), and Modern &amp; Flank systems.</p>
+            <div class="index-links">
+              <a href="/pages/openings/index.html" class="btn btn-secondary">All Openings</a>
+              <a href="/pages/openings/e4.html" class="index-sublink">1. e4</a>
+              <a href="/pages/openings/d4.html" class="index-sublink">1. d4</a>
+              <a href="/pages/openings/modern.html" class="index-sublink">Modern</a>
+            </div>
+          </article>
+
+          <article class="index-cell">
+            <span class="index-num">04 / CHAMPIONSHIP ARCHIVE</span>
+            <h3>Master Tournament Classics</h3>
+            <p>10 unforgettable World Championship, Rapid, and Blitz clashes featuring Magnus Carlsen, Hikaru Nakamura, Garry Kasparov, and Ding Liren.</p>
+            <div class="index-links">
+              <a href="/pages/tournaments.html" class="btn btn-secondary">
+                Watch Classics <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="/pages/profile.html" class="index-sublink">About Creator</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/games/chess-ai/lib/chessboardjs/js/chess.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/scripts/components/chrome.js" defer></script>
+  <script src="/scripts/motion.js" defer></script>
+  <script type="module" src="/scripts/hero-3d.js"></script>
+  <script src="/scripts/landing-showcase.js" defer></script>
+</body>
 </html>

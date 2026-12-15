@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Openings Explorer | Chess Hub</title>
+  <meta name="description" content="Master fundamental chess openings including 1. e4 King's Pawn, 1. d4 Queen's Pawn, and hypermodern flank defenses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/pages/openings.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
+</head>
+<body>
+  <div id="site-header" data-active="openings"></div>
+
+  <main id="main-content" class="page-shell">
+    <div class="site-container">
+      <section class="openings-hero" data-animate="hero">
+        <div>
+          <span class="kicker">Opening Theory · 26 Lessons</span>
+          <h1>Chess Openings Explorer</h1>
+          <p>The opening is the first phase of a chess game—where you fight for central control, develop your pieces harmoniously, and safeguard your king before entering the middlegame.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a href="/pages/openings/e4.html" class="btn btn-primary">Start with 1. e4</a>
+            <a href="/pages/openings/d4.html" class="btn btn-secondary">Explore 1. d4</a>
+          </div>
+        </div>
+        <div class="openings-hero-media">
+          <img src="/assets/images/how-to-learn-chess-openings.jpg" alt="Chessboard opening study">
+        </div>
+      </section>
+
+      <div class="section-header" data-animate="fade-up">
+        <span class="kicker">Choose Your Repertoire</span>
+        <h2 class="section-title">Three Core Opening Systems</h2>
+        <p class="section-lead">Select a first-move family to enter the Video Theater with curated lessons and trap breakdowns.</p>
+      </div>
+
+      <section class="openings-grid" data-animate="stagger" aria-label="Opening categories">
+        <article class="opening-card">
+          <div class="opening-card-board">
+            <img src="/assets/images/E4.png" alt="1. e4 King's Pawn opening board diagram" loading="lazy" decoding="async">
+          </div>
+          <div class="opening-card-body">
+            <div class="opening-card-meta">
+              <span class="tag tag-forest mono">1. e4</span>
+              <span class="mono" style="font-size:var(--text-xs);color:var(--text-muted);">8 Videos</span>
+            </div>
+            <h2>King's Pawn Opening</h2>
+            <p>Bobby Fischer's "best by test." Opens immediate lines for the queen and king's bishop, leading to sharp tactical games.</p>
+            <div class="opening-tags">
+              <span class="tag">Sicilian</span>
+              <span class="tag">French</span>
+              <span class="tag">Ruy Lopez</span>
+              <span class="tag">Italian</span>
+            </div>
+            <a href="/pages/openings/e4.html" class="btn btn-primary" style="margin-top:0.75rem;">
+              Study 1. e4 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="opening-card">
+          <div class="opening-card-board">
+            <img src="/assets/images/D4.png" alt="1. d4 Queen's Pawn opening board diagram" loading="lazy" decoding="async">
+          </div>
+          <div class="opening-card-body">
+            <div class="opening-card-meta">
+              <span class="tag tag-forest mono">1. d4</span>
+              <span class="mono" style="font-size:var(--text-xs);color:var(--text-muted);">8 Videos</span>
+            </div>
+            <h2>Queen's Pawn Opening</h2>
+            <p>Anchors a rock-solid center with the queen's immediate protection, favoring strategic squeeze and queenside play.</p>
+            <div class="opening-tags">
+              <span class="tag">Queen's Gambit</span>
+              <span class="tag">London</span>
+              <span class="tag">Catalan</span>
+              <span class="tag">Nimzo-Indian</span>
+            </div>
+            <a href="/pages/openings/d4.html" class="btn btn-primary" style="margin-top:0.75rem;">
+              Study 1. d4 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="opening-card">
+          <div class="opening-card-board">
+            <img src="/assets/images/modern.png" alt="Modern and Flank openings board diagram" loading="lazy" decoding="async">
+          </div>
+          <div class="opening-card-body">
+            <div class="opening-card-meta">
+              <span class="tag tag-forest mono">1. c4 / Nf3 / g3</span>
+              <span class="mono" style="font-size:var(--text-xs);color:var(--text-muted);">10 Videos</span>
+            </div>
+            <h2>Modern &amp; Flank Systems</h2>
+            <p>Hypermodern philosophy: invite the opponent to claim the center early, then undermine it from the flanks.</p>
+            <div class="opening-tags">
+              <span class="tag">English</span>
+              <span class="tag">Réti</span>
+              <span class="tag">King's Indian Attack</span>
+              <span class="tag">Polish</span>
+            </div>
+            <a href="/pages/openings/modern.html" class="btn btn-primary" style="margin-top:0.75rem;">
+              Study Modern <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/scripts/components/chrome.js" defer></script>
+  <script src="/scripts/motion.js" defer></script>
+</body>
+</html>

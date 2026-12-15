@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ding Liren Timeline | Chess Hub</title>
+  <meta name="description" content="Explore the career timeline and triumphs of 17th World Chess Champion Ding Liren.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/pages/timeline.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
+</head>
+<body>
+  <div id="site-header" data-active="players"></div>
+
+  <main id="main-content" class="page-shell">
+    <div class="site-container">
+      <section class="player-hero" data-animate="hero">
+        <div class="player-avatar">
+          <img src="/assets/images/Ding_Liren_in_2023_(cropped).jpg" alt="Ding Liren">
+        </div>
+        <div>
+          <div class="player-meta-pills">
+            <span class="tag tag-forest mono">China</span>
+            <span class="tag mono">Peak FIDE 2816</span>
+            <span class="tag">17th World Champion</span>
+          </div>
+          <h1>Ding Liren</h1>
+          <p>The 17th World Chess Champion and China's first-ever undisputed classical world titleholder, celebrated for deep defensive resilience and universal style.</p>
+        </div>
+      </section>
+
+      <nav class="player-switcher" aria-label="Switch Grandmaster">
+        <a href="/pages/players/magnus.html" class="player-tab">Magnus Carlsen</a>
+        <a href="/pages/players/hikaru.html" class="player-tab">Hikaru Nakamura</a>
+        <a href="/pages/players/ding.html" class="player-tab" aria-current="page">Ding Liren</a>
+      </nav>
+
+      <section class="timeline" aria-label="Career milestones">
+        <article class="timeline-item left" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">1992</span>
+            <img src="/assets/images/68327.jpg" alt="Ding Liren childhood" loading="lazy" decoding="async">
+            <p>Born in Wenzhou, Zhejiang, Ding learned chess at a very young age—beginning a journey that would carry him to the pinnacle of world chess.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item right" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">1996</span>
+            <p>At age four, Ding studied under the same Wenzhou coaches who trained Women's World Champion Zhu Chen, developing rock-solid fundamentals.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item left" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">2003 – 2004</span>
+            <p>Finished runner-up in the Boys Under-10 division at the 2003 FIDE World Youth Championship and runner-up again in the Under-12 division in 2004.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item right" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">2009</span>
+            <img src="/assets/images/314932.bf43af7d.5000x5000o.14f75ec1a1c1.jpg" alt="Ding Liren 2009 Chinese Championship" loading="lazy" decoding="async">
+            <p>Ding's undefeated victory at the 2009 Chinese Championship—despite being one of the lowest-rated entrants—marked his breakout onto the international stage.</p>
+          </div>
+        </article>
+
+        <article class="timeline-item left" data-animate="fade-up">
+          <div class="timeline-card">
+            <span class="tag tag-forest mono timeline-year">2023</span>
+            <img src="/assets/images/090519_ding_liren_sinquefield_chess.jpg" alt="Ding Liren crowned 2023 World Chess Champion" loading="lazy" decoding="async">
+            <p>In Astana, Ding Liren defeated Ian Nepomniachtchi in a dramatic rapid tiebreak to win the 2023 FIDE World Chess Championship.</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/scripts/components/chrome.js" defer></script>
+  <script src="/scripts/motion.js" defer></script>
+</body>
+</html>

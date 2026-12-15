@@ -1,94 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Play vs AI | Chess Website</title>
-    <meta name="description" content="Play chess online against an intelligent AI bot. Adjust difficulty, view real-time engine evaluation, and track moves.">
-    <link rel="stylesheet" href="lib/chessboardjs/css/chessboard-0.3.0.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../Styles/footer.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-	<link rel="icon" type="image/png" href="../../assets/icons/favicon-96x96.png" sizes="96x96" />
-	<link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg" />
-	<link rel="shortcut icon" href="../../assets/icons/favicon.ico" />
-	<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png" />
-	<meta name="apple-mobile-web-app-title" content="chesswebsitemadebyleb" />
-	<link rel="manifest" href="../../assets/icons/site.webmanifest" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play vs Stockfish 19 | Chess Hub</title>
+  <meta name="description" content="Play chess in your browser against Stockfish 19 WASM. Calibrated Elo levels from Beginner to 3000+, live evaluation bar, engine PV line, and hints.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/games/chess-ai/lib/chessboardjs/css/chessboard-0.3.0.css">
+  <link rel="stylesheet" href="/games/chess-ai/style.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
 </head>
 <body>
-<a class="back-btn" href="../../Pages/home.html" aria-label="Go back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  <div id="site-header" data-active="play-ai"></div>
 
-<div class="game-header">
-    <h2>CHESS AI CHALLENGE</h2>
-    <div id="status-badge" class="status-badge">White to move</div>
-</div>
-
-<div class="main-game-layout">
-    <div class="board-container">
-        <div class="eval-bar-wrapper" title="Engine Evaluation">
-            <div id="eval-bar-fill" class="eval-bar-fill"></div>
-            <span id="eval-score" class="eval-score">0.0</span>
+  <main id="main-content" class="page-shell arena-shell">
+    <div class="site-container">
+      <div class="game-header">
+        <div>
+          <span class="kicker">Stockfish 19 · WebAssembly Engine</span>
+          <h1>Play vs Stockfish 19</h1>
         </div>
-        <div id="board" class="board"></div>
-    </div>
+        <div class="status-cluster">
+          <span id="engine-ready-tag" class="tag mono">Loading WASM…</span>
+          <div id="status-badge" class="status-badge" aria-live="polite">White to move</div>
+        </div>
+      </div>
 
-    <div class="info-panel">
-        <div class="panel-section controls-section">
+      <div class="main-game-layout">
+        <div class="board-column">
+          <!-- Opponent Captured Strip -->
+          <div class="player-strip" id="top-player-strip">
+            <div class="player-id">
+              <span class="player-color-dot player-color-dot--black" id="top-color-dot"></span>
+              <span class="player-name" id="top-player-name">Stockfish 19</span>
+              <span class="mono material-adv" id="top-material"></span>
+            </div>
+            <div class="captured-row" id="top-captured" aria-label="Captured pieces"></div>
+          </div>
+
+          <div class="board-container">
+            <div class="eval-bar-wrapper" title="Stockfish 19 Evaluation" aria-label="Engine evaluation bar">
+              <div id="eval-bar-fill" class="eval-bar-fill"></div>
+              <span id="eval-score" class="eval-score mono">0.0</span>
+            </div>
+            <div id="board" class="board"></div>
+          </div>
+
+          <!-- User Captured Strip -->
+          <div class="player-strip" id="bottom-player-strip">
+            <div class="player-id">
+              <span class="player-color-dot player-color-dot--white" id="bottom-color-dot"></span>
+              <span class="player-name" id="bottom-player-name">You</span>
+              <span class="mono material-adv" id="bottom-material"></span>
+            </div>
+            <div class="captured-row" id="bottom-captured" aria-label="Captured pieces"></div>
+          </div>
+        </div>
+
+        <aside class="info-panel" aria-label="Game controls and Stockfish telemetry">
+          <div class="surface-card panel-section controls-section">
             <div class="setting-item">
-                <label for="search-depth"><i class="fa-solid fa-gauge-high"></i> Difficulty</label>
-                <select id="search-depth" class="custom-select">
-                    <option value="1">Beginner (Depth 1 · ~800)</option>
-                    <option value="2">Casual (Depth 2 · ~1200)</option>
-                    <option value="3" selected>Club Player (Depth 3 · ~1600)</option>
-                    <option value="4">Master (Depth 4 · ~2000)</option>
-                </select>
+              <label for="search-depth">Engine Strength</label>
+              <select id="search-depth" class="custom-select">
+                <option value="beginner">Beginner · ~800 Elo</option>
+                <option value="casual">Casual · ~1200 Elo</option>
+                <option value="club" selected>Club Player · 1600 Elo</option>
+                <option value="master">Master · 2000 Elo</option>
+                <option value="gm">Grandmaster · 2600 Elo</option>
+                <option value="max">Stockfish 19 Max · 3000+</option>
+              </select>
             </div>
             <div class="action-buttons">
-                <button id="btn-new-game" class="btn-action" title="Start a fresh match"><i class="fa-solid fa-rotate-right"></i> New Game</button>
-                <button id="btn-undo" class="btn-action" title="Undo your last move"><i class="fa-solid fa-rotate-left"></i> Undo</button>
-                <button id="btn-flip" class="btn-action" title="Play as Black / Flip board"><i class="fa-solid fa-arrows-rotate"></i> Flip</button>
-                <button id="btn-sound" class="btn-action btn-icon" title="Toggle audio sound effects"><i class="fa-solid fa-volume-high"></i></button>
+              <button type="button" id="btn-new-game" class="btn-action" title="Start a fresh match">
+                <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> New Game
+              </button>
+              <button type="button" id="btn-undo" class="btn-action" title="Undo your last move">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo
+              </button>
+              <button type="button" id="btn-flip" class="btn-action" title="Play as Black / Flip board">
+                <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Flip
+              </button>
+              <button type="button" id="btn-hint" class="btn-action" title="Ask Stockfish for the best move">
+                <i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Hint
+              </button>
+              <button type="button" id="btn-sound" class="btn-action btn-action--wide" title="Toggle audio sound effects" aria-label="Toggle sound effects" aria-pressed="true">
+                <i class="fa-solid fa-volume-high" aria-hidden="true"></i> Sound On
+              </button>
             </div>
-        </div>
+          </div>
 
-        <div class="panel-section history-section">
-            <h3><i class="fa-solid fa-list-ol"></i> Move History</h3>
+          <div class="surface-card panel-section history-section">
+            <div class="panel-head-row">
+              <h3>Scoresheet</h3>
+              <span class="mono panel-meta" id="move-count-label">0 moves</span>
+            </div>
             <div id="move-history" class="move-history">
-                <p class="history-placeholder">Moves will appear here...</p>
+              <p class="history-placeholder">Click or drag a piece to start.</p>
             </div>
-        </div>
+          </div>
 
-        <div class="panel-section stats-section">
-            <div class="stat-row">
-                <span>Evaluated:</span>
-                <strong id="position-count">0</strong>
+          <div class="surface-card panel-section engine-section">
+            <div class="panel-head-row">
+              <h3>Engine Telemetry</h3>
+              <span class="mono panel-meta" id="pv-score-pill">0.00</span>
             </div>
-            <div class="stat-row">
-                <span>Think Time:</span>
-                <strong id="time">0s</strong>
+            <div class="stats-grid">
+              <div class="stat-row">
+                <span>Depth</span>
+                <strong id="engine-depth" class="mono">—</strong>
+              </div>
+              <div class="stat-row">
+                <span>Nodes</span>
+                <strong id="position-count" class="mono">0</strong>
+              </div>
+              <div class="stat-row">
+                <span>Speed</span>
+                <strong id="positions-per-s" class="mono">0 kN/s</strong>
+              </div>
             </div>
-            <div class="stat-row">
-                <span>Speed:</span>
-                <strong id="positions-per-s">0 /s</strong>
+            <div class="pv-box">
+              <span class="pv-label mono">PV</span>
+              <span class="pv-line mono" id="engine-pv">Waiting for first move…</span>
             </div>
-        </div>
+          </div>
+        </aside>
+      </div>
     </div>
-</div>
+  </main>
 
-<!-- Game Over Modal -->
-<div id="game-over-modal" class="modal-backdrop" style="display:none;">
+  <!-- Game Over Modal -->
+  <div id="game-over-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none;">
     <div class="modal-card">
-        <div id="modal-icon" class="modal-icon">🏆</div>
-        <h2 id="modal-title">Game Over</h2>
-        <p id="modal-message">The game has concluded.</p>
-        <button id="modal-restart-btn" class="modal-restart-btn">Play Again</button>
+      <span class="kicker" id="modal-kicker">Match Complete</span>
+      <h2 id="modal-title">Game Over</h2>
+      <p id="modal-message">The game has concluded.</p>
+      <div class="modal-actions">
+        <button type="button" id="modal-restart-btn" class="btn btn-primary">Play Again</button>
+        <button type="button" id="modal-inspect-btn" class="btn btn-secondary">Inspect Board</button>
+      </div>
     </div>
-</div>
+  </div>
 
-<script src="lib/jquery/jquery-3.2.1.min.js"></script>
-<script src="lib/chessboardjs/js/chess.js"></script>
-<script src="lib/chessboardjs/js/chessboard-0.3.0.js"></script>
-<script src="script.js"></script>
+  <div id="site-footer"></div>
+
+  <script src="/games/chess-ai/lib/jquery/jquery-3.2.1.min.js"></script>
+  <script src="/games/chess-ai/lib/chessboardjs/js/chess.js"></script>
+  <script src="/games/chess-ai/lib/chessboardjs/js/chessboard-0.3.0.js"></script>
+  <script src="/scripts/components/chrome.js" defer></script>
+  <script src="/games/chess-ai/script.js"></script>
 </body>
 </html>

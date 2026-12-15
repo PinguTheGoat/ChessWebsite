@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rate This Project | Chess Hub</title>
+  <meta name="description" content="Rate your experience on the Chess Hub website by Lebron Catubao.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/pages/rate.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
+</head>
+<body>
+  <div id="site-header" data-active=""></div>
+
+  <main id="main-content" class="page-shell">
+    <div class="site-container rate-wrap">
+      <section class="rate-card" data-animate="hero">
+        <span class="kicker">Feedback</span>
+        <h1>Rate Your Experience</h1>
+        <p class="rate-subtitle">How would you rate Chess Hub? Your rating is saved locally in your browser.</p>
+
+        <form id="rate-form">
+          <fieldset class="star-group">
+            <legend class="sr-only">Star rating from 1 to 5</legend>
+
+            <input class="sr-only star-input" type="radio" name="rate" id="rating-opt5" value="5" data-text="Grandmaster! (5/5)">
+            <label class="star-label" for="rating-opt5" title="5 stars - Grandmaster"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">5 stars</span></label>
+
+            <input class="sr-only star-input" type="radio" name="rate" id="rating-opt4" value="4" data-text="Great! (4/5)">
+            <label class="star-label" for="rating-opt4" title="4 stars - Great"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">4 stars</span></label>
+
+            <input class="sr-only star-input" type="radio" name="rate" id="rating-opt3" value="3" data-text="Solid (3/5)">
+            <label class="star-label" for="rating-opt3" title="3 stars - Solid"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">3 stars</span></label>
+
+            <input class="sr-only star-input" type="radio" name="rate" id="rating-opt2" value="2" data-text="Needs Work (2/5)">
+            <label class="star-label" for="rating-opt2" title="2 stars - Needs Work"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">2 stars</span></label>
+
+            <input class="sr-only star-input" type="radio" name="rate" id="rating-opt1" value="1" data-text="Blunder (1/5)">
+            <label class="star-label" for="rating-opt1" title="1 star - Blunder"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">1 star</span></label>
+          </fieldset>
+
+          <p class="rate-live-label" id="rate-live-label" aria-live="polite">Select a star rating</p>
+
+          <div class="rate-note-wrap">
+            <label for="rate-note">Optional feedback note</label>
+            <textarea id="rate-note" class="rate-note" placeholder="What did you like most or what should be improved next?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Save Feedback <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </button>
+
+          <div id="thank-you" class="thank-you-msg" hidden></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/scripts/components/chrome.js" defer></script>
+  <script src="/scripts/rate.js" defer></script>
+</body>
+</html>

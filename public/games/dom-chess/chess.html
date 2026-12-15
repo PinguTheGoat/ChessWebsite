@@ -1,236 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Play 2 Players (Local) | Chess Website</title>
-	<meta name="description" content="Play local offline 2-player chess on the same device. Flip board, capture cemetery, and full chess mechanics.">
-	<link rel="stylesheet" type="text/css" href="chess.css">
-	<link rel="stylesheet" href="../../Styles/footer.css">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-	<link rel="icon" type="image/png" href="../../assets/icons/favicon-96x96.png" sizes="96x96" />
-	<link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg" />
-	<link rel="shortcut icon" href="../../assets/icons/favicon.ico" />
-	<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png" />
-	<meta name="apple-mobile-web-app-title" content="chesswebsitemadebyleb" />
-	<link rel="manifest" href="../../assets/icons/site.webmanifest" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pass &amp; Play (2 Players) | Chess Hub</title>
+  <meta name="description" content="Play local offline 2-player chess on the same device. Flip board, captured pieces tray, and full chess mechanics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" type="text/css" href="chess.css">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="manifest" href="/assets/icons/site.webmanifest">
 </head>
 <body>
-	<a class="back-btn" href="../../Pages/home.html" aria-label="Go back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  <div id="site-header" data-active="play-local"></div>
 
-	<div class="local-header">
-		<h2>PASS & PLAY (2 PLAYERS)</h2>
-		<div id="turn-badge" class="turn-badge"><span id="turn">White's Turn</span></div>
-	</div>
+  <main id="main-content" class="page-shell local-shell">
+    <div class="site-container">
+      <div class="local-header">
+        <div>
+          <span class="kicker">Over-the-Board · Local 2-Player</span>
+          <h1>Pass &amp; Play</h1>
+        </div>
+        <div id="turn-badge" class="turn-badge" aria-live="polite">
+          <span id="turn">White's Turn</span>
+        </div>
+      </div>
 
-<div id="endscene">
-	<p class="winning-sign">white wins</p>
-	<div class="overlay"></div>
-</div>
-	
-<div class="board-wrapper">
+      <div class="local-layout">
+        <div class="board-wrapper">
+          <div id="board">
+            <div id="final" class="odd">
+              <div id="81" class="square" data-square="8-a" data-rank="8">
+                <img class="piece rook" id="blackRook1" src="img/blackRook.png" alt="Black Rook">
+              </div>
+              <div id="82" class="square" data-square="8-b">
+                <img class="piece knight" id="blackKnight1" src="img/blackKnight.png" alt="Black Knight">
+              </div>
+              <div id="83" class="square" data-square="8-c">
+                <img class="piece bishop" id="blackBishop1" data-color="black" src="img/blackBishop.png" alt="Black Bishop">
+              </div>
+              <div id="84" class="square" data-square="8-d">
+                <img class="piece queen" id="blackQueen" data-color="black" src="img/blackQueen.png" alt="Black Queen">
+              </div>
+              <div id="85" class="square" data-square="8-e">
+                <img class="piece bking" id="blackKing" data-color="black" src="img/blackKing.png" alt="Black King">
+              </div>
+              <div id="86" class="square" data-square="8-f">
+                <img class="piece bishop" id="blackBishop2" data-color="black" src="img/blackBishop.png" alt="Black Bishop">
+              </div>
+              <div id="87" class="square" data-square="8-g">
+                <img class="piece knight" id="blackKnight2" data-color="black" src="img/blackKnight.png" alt="Black Knight">
+              </div>
+              <div id="88" class="square" data-square="8-h">
+                <img class="piece rook" id="blackRook2" src="img/blackRook.png" alt="Black Rook">
+              </div>
+            </div>
+            <div class="even">
+              <div id="71" class="square" data-square="7-a" data-rank="7">
+                <img class="piece pawn" id="blackPawn1" src="img/blackPawn.png" alt="Black Pawn">
+              </div>
+              <div id="72" class="square" data-square="7-b">
+                <img class="piece pawn" id="blackPawn2" src="img/blackPawn.png" alt="Black Pawn">
+              </div>
+              <div id="73" class="square" data-square="7-c">
+                <img class="piece pawn" id="blackPawn3" src="img/blackPawn.png" alt="Black Pawn">
+              </div>
+              <div id="74" class="square" data-square="7-d">
+                <img class="piece pawn" id="blackPawn4" src="img/blackPawn.png" alt="Black Pawn">
+              </div>
+              <div id="75" class="square" data-square="7-e">
+                <img class="piece pawn" id="blackPawn5" src="img/blackPawn.png" alt="Black Pawn">
+              </div>
+              <div id="76" class="square" data-square="7-f">
+                <img class="piece pawn" id="blackPawn6" src="img/blackPawn.png" alt="Black Pawn">
+              </div>
+              <div id="77" class="square" data-square="7-g">
+                <img class="piece pawn" id="blackPawn7" src="img/blackPawn.png" alt="Black Pawn">
+              </div>
+              <div id="78" class="square" data-square="7-h">
+                <img class="piece pawn" id="blackPawn8" src="img/blackPawn.png" alt="Black Pawn">
+              </div>
+            </div>
+            <div class="odd">
+              <div id="61" class="square" data-square="6-a" data-rank="6"></div>
+              <div id="62" class="square" data-square="6-b"></div>
+              <div id="63" class="square" data-square="6-c"></div>
+              <div id="64" class="square" data-square="6-d"></div>
+              <div id="65" class="square" data-square="6-e"></div>
+              <div id="66" class="square" data-square="6-f"></div>
+              <div id="67" class="square" data-square="6-g"></div>
+              <div id="68" class="square" data-square="6-h"></div>
+            </div>
+            <div class="even">
+              <div id="51" class="square" data-square="5-a" data-rank="5"></div>
+              <div id="52" class="square" data-square="5-b"></div>
+              <div id="53" class="square" data-square="5-c"></div>
+              <div id="54" class="square" data-square="5-d"></div>
+              <div id="55" class="square" data-square="5-e"></div>
+              <div id="56" class="square" data-square="5-f"></div>
+              <div id="57" class="square" data-square="5-g"></div>
+              <div id="58" class="square" data-square="5-h"></div>
+            </div>
+            <div class="odd">
+              <div id="41" class="square" data-square="4-a" data-rank="4"></div>
+              <div id="42" class="square" data-square="4-b"></div>
+              <div id="43" class="square" data-square="4-c"></div>
+              <div id="44" class="square" data-square="4-d"></div>
+              <div id="45" class="square" data-square="4-e"></div>
+              <div id="46" class="square" data-square="4-f"></div>
+              <div id="47" class="square" data-square="4-g"></div>
+              <div id="48" class="square" data-square="4-h"></div>
+            </div>
+            <div class="even">
+              <div id="31" class="square" data-square="3-a" data-rank="3"></div>
+              <div id="32" class="square" data-square="3-b"></div>
+              <div id="33" class="square" data-square="3-c"></div>
+              <div id="34" class="square" data-square="3-d"></div>
+              <div id="35" class="square" data-square="3-e"></div>
+              <div id="36" class="square" data-square="3-f"></div>
+              <div id="37" class="square" data-square="3-g"></div>
+              <div id="38" class="square" data-square="3-h"></div>
+            </div>
+            <div class="odd">
+              <div class="square white" id="21" data-square="2-a" data-rank="2">
+                <img class="piece pawn" id="whitePawn1" src="img/whitePawn.png" alt="White Pawn">
+              </div>
+              <div class="square white" id="22" data-square="2-b">
+                <img class="piece pawn" id="whitePawn2" src="img/whitePawn.png" alt="White Pawn">
+              </div>
+              <div class="square white" id="23" data-square="2-c">
+                <img class="piece pawn" id="whitePawn3" src="img/whitePawn.png" alt="White Pawn">
+              </div>
+              <div class="square white" id="24" data-square="2-d">
+                <img class="piece pawn" id="whitePawn4" src="img/whitePawn.png" alt="White Pawn">
+              </div>
+              <div class="square white" id="25" data-square="2-e">
+                <img class="piece pawn" id="whitePawn5" src="img/whitePawn.png" alt="White Pawn">
+              </div>
+              <div class="square white" id="26" data-square="2-f">
+                <img class="piece pawn" id="whitePawn6" src="img/whitePawn.png" alt="White Pawn">
+              </div>
+              <div class="square white" id="27" data-square="2-g">
+                <img class="piece pawn" id="whitePawn7" src="img/whitePawn.png" alt="White Pawn">
+              </div>
+              <div class="square white" id="28" data-square="2-h">
+                <img class="piece pawn" id="whitePawn8" src="img/whitePawn.png" alt="White Pawn">
+              </div>
+            </div>
+            <div class="even">
+              <div id="11" class="square white" data-square="1-a" data-rank="1" data-file="a">
+                <img class="piece rook" id="whiteRook1" src="img/whiteRook.png" alt="White Rook">
+              </div>
+              <div id="12" class="square white" data-square="1-b" data-file="b">
+                <img class="piece knight" id="whiteKnight1" src="img/whiteKnight.png" alt="White Knight">
+              </div>
+              <div id="13" class="square white" data-square="1-c" data-file="c">
+                <img class="piece bishop" id="whiteBishop1" data-color="white" src="img/whiteBishop.png" alt="White Bishop">
+              </div>
+              <div id="14" class="square white" data-square="1-d" data-file="d">
+                <img class="piece queen" id="whiteQueen" src="img/whiteQueen.png" alt="White Queen">
+              </div>
+              <div id="15" class="square white" data-square="1-e" data-file="e">
+                <img class="piece wking white" src="img/whiteKing.png" id="whiteKing" alt="White King">
+              </div>
+              <div id="16" class="square white" data-square="1-f" data-file="f">
+                <img class="piece bishop" id="whiteBishop2" src="img/whiteBishop.png" alt="White Bishop">
+              </div>
+              <div id="17" class="square white" data-square="1-g" data-file="g">
+                <img class="piece knight" id="whiteKnight2" src="img/whiteKnight.png" alt="White Knight">
+              </div>
+              <div id="18" class="square white" data-square="1-h" data-file="h">
+                <img class="piece rook" id="whiteRook2" src="img/whiteRook.png" alt="White Rook">
+              </div>
+            </div>
+          </div>
+        </div>
 
-	<div id="board">
-		<div id="final" class="odd">
-			<div id="81" class="square" data-square="8-a">
-				<img class="piece rook" id="blackRook1" src="img/blackRook.png">
-			</div>
-			<div id="82" class="square" data-square="8-b">
-				<img class="piece knight" id="blackKnight1" src="img/blackKnight.png">
-			</div>
-			<div id="83" class="square" data-square="8-c">
-				<img class="piece bishop" id="blackBishop1" data-color="black" src="img/blackBishop.png">
-			</div>
-			<div id="84" class="square" data-square="8-d">
-				<img class="piece bking" id="blackQueen" data-color="black" src="img/blackQueen.png">
-			</div>
-			<div id="85" class="square" data-square="8-e">
-				<img class="piece bking" id="blackKing" data-color="black" src="img/blackKing.png">
-			</div>
-			<div id="86" class="square" data-square="8-f">
-				<img class="piece bishop" id="blackBishop2" data-color="black" src="img/blackBishop.png">
-			</div>
-			<div id="87" class="square" data-square="8-g">
-				<img class="piece bking" id="blackKnight2" data-color="black" src="img/blackKnight.png">
-			</div>
-			<div id="88" class="square" data-square="8-h">
-				<img class="piece rook" id="blackRook2" src="img/blackRook.png">
-			</div>
-		</div>
-		<div class="even">
-			<div id="71" class="square" data-square="7-a">
-				<img class="piece pawn" id="blackPawn1" src="img/blackPawn.png">
-			</div>
-			<div id="72" class="square" data-square="7-b">
-				<img class="piece pawn" id="blackPawn2" src="img/blackPawn.png">
-			</div>
-			<div id="73" class="square" data-square="7-c">
-				<img class="piece pawn" id="blackPawn3" src="img/blackPawn.png">
-			</div>
-			<div id="74" class="square" data-square="7-d">
-				<img class="piece pawn" id="blackPawn4" src="img/blackPawn.png">
-			</div>
-			<div id="75" class="square" data-square="7-e">
-				<img class="piece pawn" id="blackPawn5" src="img/blackPawn.png">
-			</div>
-			<div id="76" class="square" data-square="7-f">
-				<img class="piece pawn" id="blackPawn6" src="img/blackPawn.png">
-			</div>
-			<div id="77" class="square" data-square="7-g">
-				<img class="piece pawn" id="blackPawn7" src="img/blackPawn.png">
-			</div>
-			<div id="78" class="square" data-square="7-h">
-				<img class="piece pawn" id="blackPawn8" src="img/blackPawn.png">
-			</div>
-		</div>
-		<div class="odd">
-			<div id="61" class="square" data-square="6-a"></div>
-			<div id="62" class="square" data-square="6-b"></div>
-			<div id="63" class="square" data-square="6-c"></div>
-			<div id="64" class="square" data-square="6-d"></div>
-			<div id="65" class="square" data-square="6-e"></div>
-			<div id="66" class="square" data-square="6-f"></div>
-			<div id="67" class="square" data-square="6-g"></div>
-			<div id="68" class="square" data-square="6-h"></div>
-		</div>
-		<div class="even">
-			<div id="51" class="square" data-square="5-a"></div>
-			<div id="52" class="square" data-square="5-b"></div>
-			<div id="53" class="square" data-square="5-c"></div>
-			<div id="54" class="square" data-square="5-d"></div>
-			<div id="55" class="square" data-square="5-e"></div>
-			<div id="56" class="square" data-square="5-f"></div>
-			<div id="57" class="square" data-square="5-g"></div>
-			<div id="58" class="square" data-square="5-h"></div>
-		</div>
-		<div class="odd">
-			<div id="41" class="square" data-square="4-a"></div>
-			<div id="42" class="square" data-square="4-b"></div>
-			<div id="43" class="square" data-square="4-c"></div>
-			<div id="44" class="square" data-square="4-d"></div>
-			<div id="45" class="square" data-square="4-e"></div>
-			<div id="46" class="square" data-square="4-f"></div>
-			<div id="47" class="square" data-square="4-g"></div>
-			<div id="48" class="square" data-square="4-h"></div>
-		</div>
-		<div class="even">
-			<div id="31" class="square" data-square="3-a"></div>
-			<div id="32" class="square" data-square="3-b"></div>
-			<div id="33" class="square" data-square="3-c"></div>
-			<div id="34" class="square" data-square="3-d"></div>
-			<div id="35" class="square" data-square="3-e"></div>
-			<div id="36" class="square" data-square="3-f"></div>
-			<div id="37" class="square" data-square="3-g"></div>
-			<div id="38" class="square" data-square="3-h"></div>
-		</div>
-		<div class="odd">
-			<div class="square white" id="21" data-square="2-a">
-				<img class="piece pawn" id="whitePawn1" src="img/whitePawn.png">
-			</div>
-			<div class="square white" id="22" data-square="2-b">
-				<img class="piece pawn" id="whitePawn2" src="img/whitePawn.png">
-			</div>
-			<div class="square white" id="23" data-square="2-c">
-				<img class="piece pawn" id="whitePawn3" src="img/whitePawn.png">
-			</div>
-			<div class="square white" id="24" data-square="2-d">
-				<img class="piece pawn" id="whitePawn4" src="img/whitePawn.png">
-			</div>
-			<div class="square white" id="25" class="square" data-square="2-e">
-				<img class="piece pawn" id="whitePawn5" src="img/whitePawn.png">
-			</div>
-			<div class="square white" id="26" data-square="2-f">
-				<img class="piece pawn" id="whitePawn6" src="img/whitePawn.png">
-			</div>
-			<div class="square white" id="27" data-square="2-g">
-				<img class="piece pawn" id="whitePawn7" src="img/whitePawn.png">
-			</div>
-			<div class="square white" id="28" data-square="2-h">
-				<img class="piece pawn" id="whitePawn8" src="img/whitePawn.png">
-			</div>
-		</div>
-		<div class="even">
-			<div id="11" class="square white" data-square="1-a">
-				<img class="piece rook" id="whiteRook1" src="img/whiteRook.png">
-			</div>
-			<div id="12" class="square white" data-square="1-b">
-				<img class="piece knight" id="whiteKnight1" src="img/whiteKnight.png">
-			</div>
-			<div id="13" class="square white" data-square="1-c">
-				<img class="piece bishop" id="whiteBishop1" data-color="white" src="img/whiteBishop.png">
-			</div>
-			<div id="14" class="square white" data-square="1-d">
-				<img class="piece queen" id="whiteQueen" src="img/whiteQueen.png">
-			</div>
-			<div id="15" class="square white" data-square="1-e">
-				<img class="piece wking" src="img/whiteKing.png" class="white" id="whiteKing">
-			</div>
-			<div id="16" class="square white" data-square="1-f">
-				<img class="piece knight" id="whiteBishop2" src="img/whiteBishop.png">
-			</div>
-			<div id="17" class="square white" data-square="1-g">
-				<img class="piece knight" id="whiteKnight2" src="img/whiteKnight.png">
-			</div>
-			<div id="18" class="square white" data-square="1-h">
-				<img class="piece rook" id="whiteRook2" src="img/whiteRook.png">
-			</div>
-		</div>
-	</div>
+        <aside class="local-sidebar" aria-label="Match controls and captured pieces">
+          <div class="surface-card local-panel">
+            <h3><i class="fa-solid fa-sliders" aria-hidden="true"></i> Match Controls</h3>
+            <div class="game-controls">
+              <button type="button" class="btn btn-secondary" onclick="boardAnimate()">
+                <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Flip Board
+              </button>
+              <button type="button" class="btn btn-primary" onclick="location.reload()">
+                <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Restart Game
+              </button>
+            </div>
+          </div>
 
-	<div id="sematary">
-		<div id="whiteSematary">
-			<div class="pawn"></div>
-			<div class="knight"></div>
-			<div class="bishop"></div>
-			<div class="rook"></div>
-			<div class="queen"></div>
-		</div>
-		<div id="blackSematary">
-			<div class="pawn"></div>
-			<div class="knight"></div>
-			<div class="bishop"></div>
-			<div class="rook"></div>
-			<div class="queen"></div>
-		</div>
-	</div>
-</div>
+          <div class="surface-card local-panel">
+            <h3><i class="fa-solid fa-chess-pawn" aria-hidden="true"></i> Captured Pieces</h3>
+            <div id="sematary">
+              <div class="tray-block">
+                <span class="tray-label">Captured White</span>
+                <div id="whiteSematary">
+                  <div class="pawn"></div>
+                  <div class="knight"></div>
+                  <div class="bishop"></div>
+                  <div class="rook"></div>
+                  <div class="queen"></div>
+                </div>
+              </div>
+              <div class="tray-block">
+                <span class="tray-label">Captured Black</span>
+                <div id="blackSematary">
+                  <div class="pawn"></div>
+                  <div class="knight"></div>
+                  <div class="bishop"></div>
+                  <div class="rook"></div>
+                  <div class="queen"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
 
-<div class="game-controls">
-	<button class="ctrl-btn" onclick="boardAnimate()"><i class="fa-solid fa-arrows-rotate"></i> Flip Board</button>
-	<button class="ctrl-btn restart-btn" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i> Restart Game</button>
-</div>
+  <div id="endscene" role="dialog" aria-modal="true" aria-label="Game Over">
+    <div class="overlay" onclick="document.getElementById('endscene').classList.remove('show')"></div>
+    <div class="end-modal-card">
+      <div class="end-icon" aria-hidden="true">🏆</div>
+      <p class="winning-sign">White Wins</p>
+      <div class="end-actions">
+        <button type="button" class="btn btn-primary" onclick="location.reload()">Play Again</button>
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('endscene').classList.remove('show')">Inspect Board</button>
+      </div>
+    </div>
+  </div>
 
-<script type="text/javascript" src="pieces/Piece.js"></script>
-<script type="text/javascript" src="pieces/King.js"></script>
-<script type="text/javascript" src="pieces/Queen.js"></script>
-<script type="text/javascript" src="pieces/Rook.js"></script>
-<script type="text/javascript" src="pieces/Bishop.js"></script>
-<script type="text/javascript" src="pieces/Knight.js"></script>
-<script type="text/javascript" src="pieces/Pawn.js"></script>
-<script type="text/javascript" src="Game.js"></script>
+  <div id="site-footer"></div>
 
-<script type="text/javascript">
-	function boardAnimate(){
-		const board = document.getElementById('board');
-		const elements = board.getElementsByClassName('piece');
-		if (board.classList.contains('animate')) {
-			board.classList.remove('animate');
-			board.classList.add('animate-backward');
-			for (let element of elements) {
-				element.classList.remove('forward');
-				element.classList.add('backward');
-			}
-		}
-		else{
-			board.classList.remove('animate-backward');
-			board.classList.add('animate');
-			for (let element of elements) {
-				element.classList.remove('backward');
-				element.classList.add('forward');
-			}
-		}	
-	}
-</script>
+  <script src="/scripts/components/chrome.js" defer></script>
+  <script type="text/javascript" src="pieces/Piece.js"></script>
+  <script type="text/javascript" src="pieces/King.js"></script>
+  <script type="text/javascript" src="pieces/Queen.js"></script>
+  <script type="text/javascript" src="pieces/Rook.js"></script>
+  <script type="text/javascript" src="pieces/Bishop.js"></script>
+  <script type="text/javascript" src="pieces/Knight.js"></script>
+  <script type="text/javascript" src="pieces/Pawn.js"></script>
+  <script type="text/javascript" src="Game.js"></script>
 
+  <script type="text/javascript">
+    function boardAnimate() {
+      const board = document.getElementById('board');
+      const elements = board.getElementsByClassName('piece');
+      if (board.classList.contains('animate')) {
+        board.classList.remove('animate');
+        board.classList.add('animate-backward');
+        for (let element of elements) {
+          element.classList.remove('forward');
+          element.classList.add('backward');
+        }
+      } else {
+        board.classList.remove('animate-backward');
+        board.classList.add('animate');
+        for (let element of elements) {
+          element.classList.remove('backward');
+          element.classList.add('forward');
+        }
+      }
+    }
+  </script>
 </body>
 </html>
