@@ -8,7 +8,6 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-hairline);
 }
 
 .player-avatar {
@@ -66,13 +65,13 @@
 
 .player-tab:hover {
   color: var(--text-primary);
-  border-color: var(--border-ink);
+  border-color: var(--border-strong);
 }
 
 .player-tab[aria-current="page"] {
-  background: var(--accent-forest);
+  background: var(--text-primary);
   color: var(--text-inverse);
-  border-color: var(--accent-forest);
+  border-color: var(--text-primary);
 }
 
 /* Editorial Timeline Spine */
@@ -115,8 +114,8 @@
   height: 14px;
   top: 1.75rem;
   border-radius: 50%;
-  background: var(--bg-surface);
-  border: 3px solid var(--accent-forest);
+  background: var(--bg-canvas);
+  border: 3px solid var(--accent-brass);
   z-index: 2;
 }
 
@@ -133,7 +132,6 @@
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   padding: var(--space-5);
-  box-shadow: var(--shadow-hairline);
 }
 
 .timeline-year {
@@ -166,7 +164,7 @@
 
 .timeline-list li::before {
   content: "—";
-  color: var(--accent-forest);
+  color: var(--accent-brass);
   margin-right: 0.55rem;
   font-weight: 700;
 }

@@ -3,43 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Play vs Stockfish 19 | Chess Hub</title>
+  <title>Play AI — Stockfish 19 | CHESS</title>
   <meta name="description" content="Play chess in your browser against Stockfish 19 WASM. Calibrated Elo levels from Beginner to 3000+, live evaluation bar, engine PV line, and hints.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/components.css">
   <link rel="stylesheet" href="/games/chess-ai/lib/chessboardjs/css/chessboard-0.3.0.css">
   <link rel="stylesheet" href="/games/chess-ai/style.css">
-  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="Chess Hub">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=2">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png?v=2" sizes="96x96">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2">
+  <meta name="apple-mobile-web-app-title" content="CHESS">
   <link rel="manifest" href="/assets/icons/site.webmanifest">
 </head>
 <body>
   <div id="site-header" data-active="play-ai"></div>
 
-  <main id="main-content" class="page-shell arena-shell">
-    <div class="site-container">
-      <div class="game-header">
-        <div>
-          <span class="kicker">Stockfish 19 · WebAssembly Engine</span>
-          <h1>Play vs Stockfish 19</h1>
-        </div>
-        <div class="status-cluster">
-          <span id="engine-ready-tag" class="tag mono">Loading WASM…</span>
-          <div id="status-badge" class="status-badge" aria-live="polite">White to move</div>
-        </div>
-      </div>
-
+  <main id="main-content" class="arena-shell">
+    <div class="site-container arena-wrap">
       <div class="main-game-layout">
+        <!-- Board Column -->
         <div class="board-column">
-          <!-- Opponent Captured Strip -->
           <div class="player-strip" id="top-player-strip">
             <div class="player-id">
               <span class="player-color-dot player-color-dot--black" id="top-color-dot"></span>
@@ -57,7 +46,6 @@
             <div id="board" class="board"></div>
           </div>
 
-          <!-- User Captured Strip -->
           <div class="player-strip" id="bottom-player-strip">
             <div class="player-id">
               <span class="player-color-dot player-color-dot--white" id="bottom-color-dot"></span>
@@ -68,10 +56,15 @@
           </div>
         </div>
 
-        <aside class="info-panel" aria-label="Game controls and Stockfish telemetry">
-          <div class="surface-card panel-section controls-section">
+        <!-- Unified Pro Console -->
+        <aside class="pro-console" aria-label="Match controls and Stockfish telemetry">
+          <div class="console-top">
+            <div class="console-status-row">
+              <span id="engine-ready-tag" class="tag mono">Loading WASM…</span>
+              <div id="status-badge" class="status-badge" aria-live="polite">White to move</div>
+            </div>
             <div class="setting-item">
-              <label for="search-depth">Engine Strength</label>
+              <label for="search-depth" class="visually-hidden">Engine Strength</label>
               <select id="search-depth" class="custom-select">
                 <option value="beginner">Beginner · ~800 Elo</option>
                 <option value="casual">Casual · ~1200 Elo</option>
@@ -81,41 +74,47 @@
                 <option value="max">Stockfish 19 Max · 3000+</option>
               </select>
             </div>
-            <div class="action-buttons">
-              <button type="button" id="btn-new-game" class="btn-action" title="Start a fresh match">
-                <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> New Game
-              </button>
-              <button type="button" id="btn-undo" class="btn-action" title="Undo your last move">
-                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Undo
-              </button>
-              <button type="button" id="btn-flip" class="btn-action" title="Play as Black / Flip board">
-                <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Flip
-              </button>
-              <button type="button" id="btn-hint" class="btn-action" title="Ask Stockfish for the best move">
-                <i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Hint
-              </button>
-              <button type="button" id="btn-sound" class="btn-action btn-action--wide" title="Toggle audio sound effects" aria-label="Toggle sound effects" aria-pressed="true">
-                <i class="fa-solid fa-volume-high" aria-hidden="true"></i> Sound On
-              </button>
-            </div>
           </div>
 
-          <div class="surface-card panel-section history-section">
+          <div class="console-history">
             <div class="panel-head-row">
-              <h3>Scoresheet</h3>
-              <span class="mono panel-meta" id="move-count-label">0 moves</span>
+              <span>Scoresheet</span>
+              <span class="mono" id="move-count-label">0 moves</span>
             </div>
             <div id="move-history" class="move-history">
               <p class="history-placeholder">Click or drag a piece to start.</p>
             </div>
           </div>
 
-          <div class="surface-card panel-section engine-section">
-            <div class="panel-head-row">
-              <h3>Engine Telemetry</h3>
-              <span class="mono panel-meta" id="pv-score-pill">0.00</span>
-            </div>
-            <div class="stats-grid">
+          <div class="console-toolbar">
+            <button type="button" id="btn-new-game" class="tool-btn" title="New Game">
+              <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+              <span>New</span>
+            </button>
+            <button type="button" id="btn-undo" class="tool-btn" title="Undo Move">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Undo</span>
+            </button>
+            <button type="button" id="btn-flip" class="tool-btn" title="Flip Board">
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+              <span>Flip</span>
+            </button>
+            <button type="button" id="btn-hint" class="tool-btn" title="Best Move Hint">
+              <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+              <span>Hint</span>
+            </button>
+            <button type="button" id="btn-sound" class="tool-btn" title="Toggle Sound" aria-label="Toggle sound effects" aria-pressed="true">
+              <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+              <span>Sound</span>
+            </button>
+          </div>
+
+          <div class="console-telemetry">
+            <div class="telemetry-grid">
+              <div class="stat-row">
+                <span>Eval</span>
+                <strong id="pv-score-pill" class="mono">0.00</strong>
+              </div>
               <div class="stat-row">
                 <span>Depth</span>
                 <strong id="engine-depth" class="mono">—</strong>
@@ -142,7 +141,7 @@
   <!-- Game Over Modal -->
   <div id="game-over-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none;">
     <div class="modal-card">
-      <span class="kicker" id="modal-kicker">Match Complete</span>
+      <span class="mono modal-kicker" id="modal-kicker">Match Complete</span>
       <h2 id="modal-title">Game Over</h2>
       <p id="modal-message">The game has concluded.</p>
       <div class="modal-actions">

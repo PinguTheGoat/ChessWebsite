@@ -51,13 +51,13 @@
 
 .category-tab:hover {
   color: var(--text-primary);
-  border-color: var(--border-ink);
+  border-color: var(--border-strong);
 }
 
 .category-tab[aria-current="page"] {
-  background: var(--accent-forest);
+  background: var(--text-primary);
   color: var(--text-inverse);
-  border-color: var(--accent-forest);
+  border-color: var(--text-primary);
 }
 
 /* 2-Column Cinema Layout */
@@ -73,7 +73,6 @@
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-hairline);
 }
 
 .video-frame {
@@ -139,7 +138,7 @@
 }
 
 .autoplay-label input {
-  accent-color: var(--accent-forest);
+  accent-color: var(--accent-brass);
   width: 15px;
   height: 15px;
 }
@@ -154,7 +153,6 @@
   flex-direction: column;
   gap: var(--space-3);
   max-height: 680px;
-  box-shadow: var(--shadow-hairline);
 }
 
 .playlist-search-wrap {
@@ -183,7 +181,7 @@
 
 .playlist-search:focus {
   outline: none;
-  border-color: var(--accent-forest);
+  border-color: var(--accent-brass);
 }
 
 .playlist-list {
@@ -209,12 +207,12 @@
 }
 
 .playlist-item:hover {
-  background: var(--bg-canvas);
+  background: var(--bg-elevated);
 }
 
 .playlist-item.is-active {
-  background: var(--accent-forest-tint);
-  border-left-color: var(--accent-forest);
+  background: var(--bg-elevated);
+  border-left-color: var(--accent-brass);
 }
 
 .playlist-num {
@@ -225,7 +223,7 @@
 }
 
 .playlist-item.is-active .playlist-num {
-  color: var(--accent-forest);
+  color: var(--accent-brass);
 }
 
 .playlist-meta {
@@ -251,7 +249,7 @@
 }
 
 .playlist-item.is-active .playlist-tag {
-  color: var(--accent-forest);
+  color: var(--accent-brass);
 }
 
 .playlist-state {
@@ -261,7 +259,7 @@
 }
 
 .playlist-item.is-active .playlist-state {
-  color: var(--accent-forest);
+  color: var(--accent-brass);
 }
 
 .playlist-empty {

@@ -153,7 +153,7 @@ var StockfishEngine = {
 
     if (line === 'readyok') {
       this.ready = true;
-      $('#engine-ready-tag').text('Stockfish 19 Ready').addClass('tag-forest');
+      $('#engine-ready-tag').text('Stockfish 19 Ready').addClass('tag-sage');
       if (this.pendingQueue.length > 0) {
         var nextReq = this.pendingQueue.shift();
         this.runRequest(nextReq);
@@ -715,8 +715,8 @@ $('#btn-sound').on('click', function () {
   soundEnabled = !soundEnabled;
   $(this).attr('aria-pressed', String(soundEnabled));
   $(this).html(
-    '<i class="fa-solid ' + (soundEnabled ? 'fa-volume-high' : 'fa-volume-xmark') + '" aria-hidden="true"></i> ' +
-    (soundEnabled ? 'Sound On' : 'Muted')
+    '<i class="fa-solid ' + (soundEnabled ? 'fa-volume-high' : 'fa-volume-xmark') + '" aria-hidden="true"></i>' +
+    '<span>' + (soundEnabled ? 'Sound' : 'Muted') + '</span>'
   );
 });
 

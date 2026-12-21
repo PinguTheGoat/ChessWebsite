@@ -7,34 +7,24 @@
   <meta name="description" content="Play local offline 2-player chess on the same device. Flip board, captured pieces tray, and full chess mechanics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/components.css">
   <link rel="stylesheet" type="text/css" href="chess.css">
-  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png" sizes="96x96">
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-  <link rel="shortcut icon" href="/assets/icons/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=2">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png?v=2" sizes="96x96">
+  <link rel="shortcut icon" href="/assets/icons/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2">
   <meta name="apple-mobile-web-app-title" content="Chess Hub">
   <link rel="manifest" href="/assets/icons/site.webmanifest">
 </head>
 <body>
   <div id="site-header" data-active="play-local"></div>
 
-  <main id="main-content" class="page-shell local-shell">
-    <div class="site-container">
-      <div class="local-header">
-        <div>
-          <span class="kicker">Over-the-Board · Local 2-Player</span>
-          <h1>Pass &amp; Play</h1>
-        </div>
-        <div id="turn-badge" class="turn-badge" aria-live="polite">
-          <span id="turn">White's Turn</span>
-        </div>
-      </div>
-
+  <main id="main-content" class="local-shell">
+    <div class="site-container local-wrap">
       <div class="local-layout">
         <div class="board-wrapper">
           <div id="board">
@@ -187,7 +177,12 @@
 
         <aside class="local-sidebar" aria-label="Match controls and captured pieces">
           <div class="surface-card local-panel">
-            <h3><i class="fa-solid fa-sliders" aria-hidden="true"></i> Match Controls</h3>
+            <div class="local-panel-top">
+              <span class="mono" style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">Pass &amp; Play</span>
+              <div id="turn-badge" class="turn-badge" aria-live="polite">
+                <span id="turn">White's Turn</span>
+              </div>
+            </div>
             <div class="game-controls">
               <button type="button" class="btn btn-secondary" onclick="boardAnimate()">
                 <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Flip Board

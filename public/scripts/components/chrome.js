@@ -5,7 +5,7 @@
     { key: 'play-local', label: 'Pass & Play', href: '/games/dom-chess/chess.html', icon: 'fa-chess-board' },
     { key: 'openings', label: 'Openings', href: '/pages/openings/index.html', icon: 'fa-book-open' },
     { key: 'tournaments', label: 'Tournaments', href: '/pages/tournaments.html', icon: 'fa-trophy' },
-    { key: 'players', label: 'Grandmasters', href: '/pages/players/magnus.html', icon: 'fa-crown' },
+    { key: 'players', label: 'Players', href: '/pages/players/magnus.html', icon: 'fa-crown' },
     { key: 'profile', label: 'Profile', href: '/pages/profile.html', icon: 'fa-user' },
   ];
 
@@ -22,15 +22,14 @@
     if (!mount) return;
 
     const activeKey = mount.dataset.active || '';
-    const hasDarkHero = mount.dataset.heroDark === 'true';
 
     mount.innerHTML = `
       <a class="skip-link" href="#main-content">Skip to main content</a>
-      <header class="site-header${hasDarkHero ? ' is-over-dark' : ''}" id="main-header">
+      <header class="site-header" id="main-header">
         <div class="site-container header-inner">
-          <a href="/index.html" class="brand-link" aria-label="Chess Hub Home">
-            <img src="/assets/icons/logo.png" alt="" width="30" height="30">
-            <span>Chess <em>Hub</em></span>
+          <a href="/index.html" class="brand-link" aria-label="Chess Home">
+            <img src="/assets/icons/favicon.svg?v=2" alt="" width="26" height="26">
+            <span>CHESS</span>
           </a>
           <nav class="desktop-nav" aria-label="Primary navigation">
             <ul>${renderNavLinks(activeKey, false)}</ul>
@@ -44,8 +43,8 @@
       <aside class="mobile-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" aria-hidden="true">
         <div class="mobile-drawer-head">
           <span class="brand-link">
-            <img src="/assets/icons/logo.png" alt="" width="26" height="26">
-            <span>Chess <em>Hub</em></span>
+            <img src="/assets/icons/favicon.svg?v=2" alt="" width="24" height="24">
+            <span>CHESS</span>
           </span>
           <button type="button" class="nav-toggle" id="nav-close-btn" aria-label="Close navigation menu">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -55,30 +54,17 @@
           <ul>${renderNavLinks(activeKey, true)}</ul>
         </nav>
         <div style="margin-top:auto;padding-top:1rem;border-top:1px solid var(--border-hairline);">
-          <a href="/pages/rate.html" class="btn btn-primary" style="width:100%;">
-            <i class="fa-solid fa-star" aria-hidden="true"></i> Rate This Project
+          <a href="/pages/rate.html" class="btn btn-secondary" style="width:100%;">
+            <i class="fa-solid fa-star" aria-hidden="true"></i> Rate Project
           </a>
         </div>
       </aside>
     `;
 
-    const headerEl = document.getElementById('main-header');
     const toggleBtn = document.getElementById('nav-toggle-btn');
     const closeBtn = document.getElementById('nav-close-btn');
     const drawer = document.getElementById('mobile-nav-drawer');
     const backdrop = document.getElementById('mobile-drawer-backdrop');
-
-    const updateScroll = () => {
-      if (!headerEl) return;
-      headerEl.classList.toggle('is-scrolled', window.scrollY > 8);
-      if (hasDarkHero) {
-        const heroEl = document.getElementById('top');
-        const threshold = heroEl ? Math.max(200, heroEl.offsetHeight - 72) : 520;
-        headerEl.classList.toggle('is-over-dark', window.scrollY < threshold);
-      }
-    };
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    updateScroll();
 
     function openDrawer() {
       backdrop.hidden = false;
@@ -124,25 +110,23 @@
       <footer class="site-footer" role="contentinfo">
         <div class="site-container">
           <div class="footer-grid">
-            <div class="footer-brand">
-              <a href="/index.html" class="brand-link">
-                <img src="/assets/icons/logo.png" alt="" width="26" height="26">
-                <span>Chess <em>Hub</em></span>
-              </a>
-              <p>Play against Stockfish 19, challenge friends locally, study classic openings, and explore grandmaster history.</p>
-            </div>
+            <a href="/index.html" class="brand-link">
+              <img src="/assets/icons/favicon.svg?v=2" alt="" width="24" height="24">
+              <span>CHESS</span>
+            </a>
             <div class="footer-links">
               <a href="/games/chess-ai/index.html">Play AI</a>
               <a href="/games/dom-chess/chess.html">Pass &amp; Play</a>
               <a href="/pages/openings/index.html">Openings</a>
               <a href="/pages/tournaments.html">Tournaments</a>
-              <a href="/pages/players/magnus.html">Grandmasters</a>
-              <a href="/pages/rate.html">Rate Project</a>
+              <a href="/pages/players/magnus.html">Players</a>
+              <a href="/pages/profile.html">Profile</a>
+              <a href="/pages/rate.html">Rate</a>
             </div>
           </div>
           <div class="footer-bottom">
-            <span>11th Grade Chess Project · Hosted on Firebase</span>
-            <span>Built by <a href="https://www.facebook.com/lebron.catubao" target="_blank" rel="noopener noreferrer">Lebron G. Catubao</a></span>
+            <span>Stockfish 19 WASM · Firebase Hosting</span>
+            <span>By <a href="https://www.facebook.com/lebron.catubao" target="_blank" rel="noopener noreferrer">Lebron G. Catubao</a></span>
           </div>
         </div>
       </footer>

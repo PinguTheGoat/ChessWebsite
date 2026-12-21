@@ -11,7 +11,6 @@
   border-radius: var(--radius-md);
   padding: clamp(1.75rem, 4vw, 2.75rem);
   text-align: center;
-  box-shadow: var(--shadow-hairline);
 }
 
 .rate-card h1 {
@@ -47,7 +46,7 @@
 .star-label:hover,
 .star-label:hover ~ .star-label,
 .star-input:checked ~ .star-label {
-  color: var(--accent-walnut);
+  color: var(--accent-brass);
 }
 
 .star-label:hover {
@@ -55,7 +54,7 @@
 }
 
 .star-input:focus-visible + .star-label {
-  outline: 2px solid var(--accent-forest);
+  outline: 2px solid var(--accent-brass);
   outline-offset: 4px;
 }
 
@@ -63,7 +62,7 @@
   min-height: 1.5rem;
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--accent-forest);
+  color: var(--accent-brass);
   margin-bottom: var(--space-4);
 }
 
@@ -94,16 +93,16 @@
 
 .rate-note:focus {
   outline: none;
-  border-color: var(--accent-forest);
+  border-color: var(--accent-brass);
 }
 
 .thank-you-msg {
   margin-top: var(--space-4);
   padding: 0.85rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--accent-forest-tint);
-  border: 1px solid rgba(36, 75, 55, 0.35);
-  color: var(--accent-forest);
+  background: var(--accent-sage-dim);
+  border: 1px solid rgba(61, 122, 90, 0.4);
+  color: #6bc497;
   font-size: var(--text-sm);
   font-weight: 600;
 }
