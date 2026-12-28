@@ -32,11 +32,6 @@
   display: flex;
   align-items: center;
   padding: calc(var(--header-height) + var(--space-8)) 0 var(--space-10);
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.story-act:last-child {
-  border-bottom: 0;
 }
 
 /* ACT 1: Hero */
@@ -52,15 +47,9 @@
   font-size: var(--text-hero);
   font-weight: 700;
   line-height: 0.96;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
+  letter-spacing: -0.035em;
   color: var(--text-primary);
   margin-bottom: var(--space-5);
-}
-
-.hero-title span {
-  display: block;
-  color: var(--accent-brass);
 }
 
 .hero-lead {
@@ -91,48 +80,45 @@
   gap: var(--space-8);
 }
 
-/* ACT 2: Play Modes */
-.arena-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+/* ACT 2: Opponents */
+.lineup {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
 }
 
-.arena-card {
+.lineup a {
+  height: 100%;
+  display: grid;
+  justify-items: center;
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-lg);
   background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  transition: border-color var(--dur-fast);
+  transition: background var(--dur-fast);
 }
 
-.arena-card:hover {
-  border-color: var(--border-strong);
+.lineup a:hover {
+  background: var(--bg-hover);
 }
 
-.arena-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.arena-card h3 {
-  font-size: var(--text-2xl);
-}
-
-.arena-card p {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  max-width: 48ch;
-}
-
-.arena-card .btn {
-  align-self: flex-start;
+.lineup strong {
   margin-top: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.lineup span {
+  color: var(--accent-brass-hover);
+  font-variant-numeric: tabular-nums;
+}
+
+.friend {
+  margin-top: var(--space-6);
+}
+
+.friend p {
+  max-width: 48ch;
+  margin-block: var(--space-2) var(--space-4);
+  color: var(--text-secondary);
 }
 
 /* ACT 3: Live Playable Showcase Board */
@@ -145,7 +131,6 @@
 
 .showcase-board-wrap {
   background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   padding: var(--space-4);
 }
@@ -153,7 +138,7 @@
 .showcase-board-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--space-2);
   margin-bottom: var(--space-3);
 }
@@ -197,17 +182,17 @@
 }
 
 .sc-light {
-  background: #ddd6c7;
-  color: #546155;
+  background: var(--sq-light);
+  color: #5c564c;
 }
 
 .sc-dark {
-  background: #697b6a;
-  color: #ddd6c7;
+  background: var(--sq-dark);
+  color: #f0ebdf;
 }
 
 .sc-last {
-  background: #c8b372;
+  background: #c9ae72;
 }
 
 .sc-selected {
@@ -314,7 +299,6 @@
 
 .showcase-detail-card {
   background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   padding: var(--space-5);
   display: flex;
@@ -505,7 +489,8 @@
   }
 
   .act-hero {
-    min-height: 88svh;
+    min-height: 100svh;
+    align-items: flex-start;
   }
 
   .act-split-right,

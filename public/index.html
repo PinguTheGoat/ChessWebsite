@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CHESS — Stockfish 19, Tactics &amp; Openings</title>
-  <meta name="description" content="Play chess against Stockfish 19 WASM or friends locally, solve Morphy's Opera mate-in-2, study 26 opening lessons, and explore grandmaster careers.">
+  <title>Chess: play, review and learn</title>
+  <meta name="description" content="Play chess on a 3D board against six computer opponents or a friend, replay your key moments, and study 26 opening lessons.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/base.css">
@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="/assets/icons/favicon-96x96.png?v=2" sizes="96x96">
   <link rel="shortcut icon" href="/assets/icons/favicon.ico?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2">
-  <meta name="apple-mobile-web-app-title" content="CHESS">
+  <meta name="apple-mobile-web-app-title" content="Chess">
   <link rel="manifest" href="/assets/icons/site.webmanifest">
   <script type="importmap">
     {
@@ -43,58 +43,57 @@
       <section class="story-act act-hero" id="act-hero">
         <div class="site-container">
           <div class="hero-copy">
-            <h1 class="hero-title" data-hero-reveal>
-              Play Chess.
-              <span>No Noise.</span>
-            </h1>
+            <h1 class="hero-title" data-hero-reveal>Your move.</h1>
             <p class="hero-lead" data-hero-reveal>
-              Stockfish 19 WebAssembly in your browser, local two-player boards, and 36 curated opening and championship films.
+              Play the computer or a friend on a 3D board. When the game ends, watch your best and worst moves again.
             </p>
             <div class="hero-actions" data-hero-reveal>
-              <a href="/games/chess-ai/index.html" class="btn btn-primary">
-                <i class="fa-solid fa-robot" aria-hidden="true"></i> Play Stockfish 19
-              </a>
-              <a href="#act-board" class="btn btn-secondary">
-                Explore <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-              </a>
+              <a href="/games/chess-ai/index.html" class="btn btn-primary">Play the computer</a>
+              <a href="/games/dom-chess/chess.html" class="btn btn-secondary">Play a friend</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ACT 2: Play Modes (3D Pawn advances on the left) -->
+      <!-- ACT 2: Opponents (3D Pawn advances on the left) -->
       <section class="story-act" id="act-play" aria-labelledby="play-heading">
         <div class="site-container act-split-right">
           <div class="act-spacer" aria-hidden="true"></div>
           <div>
-            <div class="section-header" data-animate="fade-up">
-              <h2 class="section-title" id="play-heading">Two Ways to Play</h2>
-              <p class="section-lead">Test your calculation against a real Grandmaster engine or share a single board offline.</p>
+            <div class="section-header">
+              <h2 class="section-title" id="play-heading">Pick someone to beat</h2>
+              <p class="section-lead">Six opponents, from a beginner who gives pieces away to an engine no human can match. Ratings are approximate.</p>
             </div>
-            <div class="arena-stack" data-animate="stagger">
-              <article class="arena-card">
-                <div class="arena-card-top">
-                  <span class="tag tag-sage mono">Stockfish 19 WASM</span>
-                  <span class="mono" style="font-size:var(--text-xs);color:var(--text-muted);">800 – 3000+ Elo</span>
-                </div>
-                <h3>Play vs Stockfish 19</h3>
-                <p>Runs locally in a background Web Worker with live centipawn evaluation, principal variation line, captured pieces, and move hints.</p>
-                <a href="/games/chess-ai/index.html" class="btn btn-primary">
-                  Open Engine Arena <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
-              </article>
-
-              <article class="arena-card">
-                <div class="arena-card-top">
-                  <span class="tag mono">Over-the-Board</span>
-                  <span class="mono" style="font-size:var(--text-xs);color:var(--text-muted);">Local 2P</span>
-                </div>
-                <h3>Pass &amp; Play</h3>
-                <p>Challenge a friend on the same screen with legal move highlights, castling, promotion, captured trays, and 180° board flip.</p>
-                <a href="/games/dom-chess/chess.html" class="btn btn-secondary">
-                  Open 2-Player Board <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
-              </article>
+            <ul class="lineup">
+              <li><a href="/games/chess-ai/index.html?opponent=pip">
+                <img src="/games/chess-ai/img/chesspieces/wikipedia/wP.png" alt="" width="72" height="72">
+                <strong>Pip</strong><span>800</span>
+              </a></li>
+              <li><a href="/games/chess-ai/index.html?opponent=juno">
+                <img src="/games/chess-ai/img/chesspieces/wikipedia/wN.png" alt="" width="72" height="72">
+                <strong>Juno</strong><span>1200</span>
+              </a></li>
+              <li><a href="/games/chess-ai/index.html?opponent=anselm">
+                <img src="/games/chess-ai/img/chesspieces/wikipedia/wB.png" alt="" width="72" height="72">
+                <strong>Anselm</strong><span>1600</span>
+              </a></li>
+              <li><a href="/games/chess-ai/index.html?opponent=mara">
+                <img src="/games/chess-ai/img/chesspieces/wikipedia/wR.png" alt="" width="72" height="72">
+                <strong>Mara</strong><span>2000</span>
+              </a></li>
+              <li><a href="/games/chess-ai/index.html?opponent=vesper">
+                <img src="/games/chess-ai/img/chesspieces/wikipedia/wQ.png" alt="" width="72" height="72">
+                <strong>Vesper</strong><span>2600</span>
+              </a></li>
+              <li><a href="/games/chess-ai/index.html?opponent=stockfish">
+                <img src="/games/chess-ai/img/chesspieces/wikipedia/wK.png" alt="" width="72" height="72">
+                <strong>Stockfish</strong><span>3000+</span>
+              </a></li>
+            </ul>
+            <div class="friend">
+              <h3>Someone sitting next to you?</h3>
+              <p>Share one board, with a clock if you want one. It turns to face whoever is moving.</p>
+              <a href="/games/dom-chess/chess.html" class="btn btn-secondary">Play a friend</a>
             </div>
           </div>
         </div>
@@ -103,16 +102,15 @@
       <!-- ACT 3: Live Playable Board (3D Pawn drifts right) -->
       <section class="story-act" id="act-board" aria-labelledby="showcase-heading">
         <div class="site-container">
-          <div class="section-header" data-animate="fade-up">
-            <h2 class="section-title" id="showcase-heading">Play on the Page</h2>
-            <p class="section-lead">Solve Paul Morphy's 1858 Opera House mate-in-two or step through classic openings.</p>
+          <div class="section-header">
+            <h2 class="section-title" id="showcase-heading">Can you find Morphy's mate?</h2>
+            <p class="section-lead">Paris, 1858. White gives up the queen and wins in two moves. Or step through two classic openings.</p>
           </div>
 
-          <div class="showcase-grid" data-animate="fade-up">
+          <div class="showcase-grid">
             <div class="showcase-board-wrap">
               <div class="showcase-board-bar">
-                <span class="mono" style="font-size:var(--text-xs);color:var(--text-muted);">Interactive Board</span>
-                <span id="showcase-status" class="showcase-status mono" aria-live="polite">White to Mate in 2</span>
+                                <span id="showcase-status" class="showcase-status mono" aria-live="polite">White to Mate in 2</span>
               </div>
               <div id="showcase-board" class="showcase-board" role="region" aria-label="Interactive chessboard"></div>
             </div>
@@ -132,8 +130,8 @@
 
               <div class="showcase-detail-card">
                 <h3 id="showcase-title">Morphy's Opera Sacrifice (Paris, 1858)</h3>
-                <div id="showcase-moves" class="showcase-moves-box mono">15... Qe6 · Your turn (16. ?)</div>
-                <p id="showcase-note" class="showcase-note">White to move — find the forcing Queen sacrifice to deflect the d7 knight.</p>
+                <div id="showcase-moves" class="showcase-moves-box mono">15... Qe6 and now your move</div>
+                <p id="showcase-note" class="showcase-note">White to move. Which sacrifice pulls the knight away from d7?</p>
 
                 <div class="showcase-controls">
                   <button type="button" id="showcase-hint" class="btn btn-secondary">
@@ -152,7 +150,7 @@
                     <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
                   </button>
                   <a id="showcase-cta" href="/games/chess-ai/index.html" class="btn btn-primary" style="margin-left:auto;">
-                    Play Stockfish 19 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    Play the computer
                   </a>
                 </div>
               </div>
@@ -166,12 +164,12 @@
         <div class="site-container act-split-right">
           <div class="act-spacer" aria-hidden="true"></div>
           <div>
-            <div class="section-header" data-animate="fade-up">
-              <h2 class="section-title" id="gm-heading">World Champions</h2>
-              <p class="section-lead">Inspect peak ratings, signature repertoires, and career timelines.</p>
+            <div class="section-header">
+              <h2 class="section-title" id="gm-heading">Three players to study</h2>
+              <p class="section-lead">See how they got to the top, year by year.</p>
             </div>
 
-            <div class="dossier-card" data-animate="fade-up">
+            <div class="dossier-card">
               <div class="dossier-tabs">
                 <button type="button" class="dossier-tab is-active" data-gm-key="magnus" aria-pressed="true">
                   <strong>Magnus Carlsen</strong>
@@ -196,11 +194,11 @@
                     <h3 id="gm-dossier-name">Magnus Carlsen</h3>
                     <span class="dossier-rating" id="gm-dossier-rating">2882</span>
                   </div>
-                  <div class="dossier-meta" id="gm-dossier-title">Norway · 5× World Champion</div>
+                  <div class="dossier-meta" id="gm-dossier-title">Norway, five-time World Champion</div>
                   <p class="dossier-bio" id="gm-dossier-bio">World No. 1 since July 2011 with the highest recorded rating in history (2882) and a 125-game unbeaten classical streak.</p>
                   <div class="dossier-meta" style="margin-bottom:var(--space-4);">Repertoire: <strong id="gm-dossier-opening" style="color:var(--text-primary);">Catalan &amp; Sicilian Najdorf</strong></div>
                   <a href="/pages/players/magnus.html" id="gm-dossier-link" class="btn btn-primary">
-                    View Timeline <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    See career
                   </a>
                 </div>
               </div>
@@ -212,27 +210,27 @@
       <!-- ACT 5: Archive & Launch (3D Pawn centers right with Promotion Halo) -->
       <section class="story-act act-footer" id="act-footer" aria-labelledby="archive-heading">
         <div class="site-container act-split-left">
-          <div data-animate="fade-up">
-            <h2 class="section-title" id="archive-heading">Study &amp; Watch</h2>
-            <p class="section-lead">Explore 26 opening video lessons and 10 classic tournament games.</p>
+          <div>
+            <h2 class="section-title" id="archive-heading">Learn by watching</h2>
+            <p class="section-lead">26 opening lessons and 10 famous games.</p>
 
             <div class="archive-links">
               <a href="/pages/openings/index.html" class="archive-row">
-                <strong>Opening Video Theater</strong>
-                <span>26 Lessons · 1.e4, 1.d4 &amp; Modern →</span>
+                <strong>Opening lessons</strong>
+                <span>26 videos</span>
               </a>
               <a href="/pages/tournaments.html" class="archive-row">
-                <strong>Tournament Classics</strong>
-                <span>10 Championship &amp; Blitz Games →</span>
+                <strong>Famous games</strong>
+                <span>10 videos</span>
               </a>
               <a href="/pages/profile.html" class="archive-row">
-                <strong>About the Creator</strong>
-                <span>Lebron Catubao · Stack &amp; Story →</span>
+                <strong>Who made this</strong>
+                <span>Lebron Catubao</span>
               </a>
             </div>
 
             <a href="/games/chess-ai/index.html" class="btn btn-primary">
-              Challenge Stockfish 19 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              Play the computer
             </a>
           </div>
           <div class="act-spacer" aria-hidden="true"></div>

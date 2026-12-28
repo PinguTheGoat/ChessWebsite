@@ -75,9 +75,11 @@ ol {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 650;
+  font-stretch: 118%;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--text-primary);
 }
 
@@ -96,6 +98,21 @@ h1, h2, h3, h4 {
 .page-shell {
   padding-top: calc(var(--header-height) + var(--space-6));
   padding-bottom: var(--space-10);
+}
+
+.page-head {
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.page-head h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.page-head p {
+  max-width: 52ch;
+  margin-top: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
 }
 
 .visually-hidden,
@@ -141,4 +158,8 @@ h1, h2, h3, h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+[hidden] {
+  display: none !important;
 }

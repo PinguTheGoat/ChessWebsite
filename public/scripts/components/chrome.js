@@ -1,8 +1,8 @@
 (() => {
   const NAV_ITEMS = [
     { key: 'home', label: 'Home', href: '/index.html', icon: 'fa-house' },
-    { key: 'play-ai', label: 'Play AI', href: '/games/chess-ai/index.html', icon: 'fa-robot' },
-    { key: 'play-local', label: 'Pass & Play', href: '/games/dom-chess/chess.html', icon: 'fa-chess-board' },
+    { key: 'play-ai', label: 'Play computer', href: '/games/chess-ai/index.html', icon: 'fa-robot' },
+    { key: 'play-local', label: 'Play a friend', href: '/games/dom-chess/chess.html', icon: 'fa-chess-board' },
     { key: 'openings', label: 'Openings', href: '/pages/openings/index.html', icon: 'fa-book-open' },
     { key: 'tournaments', label: 'Tournaments', href: '/pages/tournaments.html', icon: 'fa-trophy' },
     { key: 'players', label: 'Players', href: '/pages/players/magnus.html', icon: 'fa-crown' },
@@ -29,7 +29,7 @@
         <div class="site-container header-inner">
           <a href="/index.html" class="brand-link" aria-label="Chess Home">
             <img src="/assets/icons/favicon.svg?v=2" alt="" width="26" height="26">
-            <span>CHESS</span>
+            <span>Chess</span>
           </a>
           <nav class="desktop-nav" aria-label="Primary navigation">
             <ul>${renderNavLinks(activeKey, false)}</ul>
@@ -40,11 +40,11 @@
         </div>
       </header>
       <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" hidden></div>
-      <aside class="mobile-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" aria-hidden="true">
+      <aside class="mobile-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" inert>
         <div class="mobile-drawer-head">
           <span class="brand-link">
             <img src="/assets/icons/favicon.svg?v=2" alt="" width="24" height="24">
-            <span>CHESS</span>
+            <span>Chess</span>
           </span>
           <button type="button" class="nav-toggle" id="nav-close-btn" aria-label="Close navigation menu">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -55,7 +55,7 @@
         </nav>
         <div style="margin-top:auto;padding-top:1rem;border-top:1px solid var(--border-hairline);">
           <a href="/pages/rate.html" class="btn btn-secondary" style="width:100%;">
-            <i class="fa-solid fa-star" aria-hidden="true"></i> Rate Project
+            <i class="fa-solid fa-star" aria-hidden="true"></i> Rate this site
           </a>
         </div>
       </aside>
@@ -72,7 +72,7 @@
         backdrop.classList.add('is-open');
         drawer.classList.add('is-open');
       });
-      drawer.setAttribute('aria-hidden', 'false');
+      drawer.inert = false;
       toggleBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
       closeBtn.focus();
@@ -81,7 +81,7 @@
     function closeDrawer() {
       backdrop.classList.remove('is-open');
       drawer.classList.remove('is-open');
-      drawer.setAttribute('aria-hidden', 'true');
+      drawer.inert = true;
       toggleBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
       setTimeout(() => {
@@ -112,11 +112,11 @@
           <div class="footer-grid">
             <a href="/index.html" class="brand-link">
               <img src="/assets/icons/favicon.svg?v=2" alt="" width="24" height="24">
-              <span>CHESS</span>
+              <span>Chess</span>
             </a>
             <div class="footer-links">
-              <a href="/games/chess-ai/index.html">Play AI</a>
-              <a href="/games/dom-chess/chess.html">Pass &amp; Play</a>
+              <a href="/games/chess-ai/index.html">Play computer</a>
+              <a href="/games/dom-chess/chess.html">Play a friend</a>
               <a href="/pages/openings/index.html">Openings</a>
               <a href="/pages/tournaments.html">Tournaments</a>
               <a href="/pages/players/magnus.html">Players</a>
@@ -125,7 +125,7 @@
             </div>
           </div>
           <div class="footer-bottom">
-            <span>Stockfish 19 WASM · Firebase Hosting</span>
+            <span>Computer moves by Stockfish 19</span>
             <span>By <a href="https://www.facebook.com/lebron.catubao" target="_blank" rel="noopener noreferrer">Lebron G. Catubao</a></span>
           </div>
         </div>
