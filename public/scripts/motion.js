@@ -44,41 +44,6 @@
         }
       });
     }
-
-    if (!ScrollTrigger) return;
-
-    document.querySelectorAll('[data-animate="fade-up"]').forEach((el) => {
-      gsap.from(el, {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          once: true,
-        },
-      });
-    });
-
-    document.querySelectorAll('[data-animate="stagger"]').forEach((group) => {
-      const children = group.children;
-      if (!children.length) return;
-      gsap.from(children, {
-        y: 20,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: group,
-          start: 'top 86%',
-          once: true,
-        },
-      });
-    });
   }
 
   if (document.readyState === 'loading') {

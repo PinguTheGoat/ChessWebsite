@@ -88,7 +88,7 @@
             replyFrom: 'd7',
             replyTo: 'b8',
             notation: '16. Qb8+!! Nxb8',
-            prompt: 'White to move — find the forcing Queen sacrifice to deflect the d7 knight.',
+            prompt: 'White to move. Which sacrifice pulls the knight away from d7?',
             afterNote: 'Brilliant! 16. Qb8+!! forces 16... Nxb8. Now deliver checkmate in 1 move.',
           },
           {
@@ -99,12 +99,12 @@
             afterNote: 'Checkmate! 17. Rd8# — one of the most famous combinations in chess history.',
           },
         ],
-        ctaLabel: 'Play Stockfish 19',
+        ctaLabel: 'Play the computer',
         ctaHref: '/games/chess-ai/index.html',
       },
       najdorf: {
         type: 'opening',
-        title: 'Sicilian Defense · Najdorf (1. e4 c5)',
+        title: 'Sicilian Defense, Najdorf (1. e4 c5)',
         line: [
           { san: 'e4', note: 'White claims the center and opens lines for the queen and king’s bishop.' },
           { san: 'c5', note: 'Black fights asymmetrically for d4—the sharpest response to 1. e4.' },
@@ -117,7 +117,7 @@
           { san: 'Nc3', note: 'White defends e4 and controls d5.' },
           { san: 'a6', note: 'The Najdorf! Prevents Bb5 checks and prepares ...e5 or ...b5 expansion.' },
         ],
-        ctaLabel: 'Study 1. e4 Theater',
+        ctaLabel: 'Watch 1. e4 lessons',
         ctaHref: '/pages/openings/e4.html',
       },
       qgd: {
@@ -135,7 +135,7 @@
           { san: 'e3', note: 'Solidifies d4 and opens the diagonal for the f1 bishop.' },
           { san: 'O-O', note: 'Black tucks the king away safely—classical positional equilibrium.' },
         ],
-        ctaLabel: 'Study 1. d4 Theater',
+        ctaLabel: 'Watch 1. d4 lessons',
         ctaHref: '/pages/openings/d4.html',
       },
     };
@@ -178,7 +178,7 @@
 
       titleEl.textContent = mode.title;
       ctaEl.href = mode.ctaHref;
-      ctaEl.innerHTML = `${mode.ctaLabel} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>`;
+      ctaEl.innerHTML = `${mode.ctaLabel}`;
 
       if (mode.type === 'puzzle') {
         game = new window.Chess(mode.fen);
@@ -187,7 +187,7 @@
         statusEl.textContent = 'White to Mate in 2';
         statusEl.className = 'showcase-status mono';
         noteEl.textContent = mode.steps[0].prompt;
-        movesEl.textContent = '15... Qe6 · Your turn (16. ?)';
+        movesEl.textContent = '15... Qe6 and now your move';
         btnHint.hidden = false;
         btnPrev.hidden = true;
         btnAuto.hidden = true;
@@ -275,14 +275,14 @@
                 }
                 puzzleStage = 1;
                 isLocked = false;
-                movesEl.textContent = '16. Qb8+!! Nxb8 · Your turn (17. ?)';
+                movesEl.textContent = '16. Qb8+!! Nxb8 and now your move';
                 statusEl.textContent = 'Mate in 1';
                 renderBoard();
               }, 340);
             } else {
               puzzleSolved = true;
               AudioFX.mate();
-              statusEl.textContent = 'Checkmate · Solved';
+              statusEl.textContent = 'Solved';
               statusEl.classList.add('is-solved');
               noteEl.textContent = step.afterNote;
               movesEl.textContent = '16. Qb8+!! Nxb8 17. Rd8# (1–0)';
@@ -423,7 +423,7 @@
       magnus: {
         name: 'Magnus Carlsen',
         rating: '2882',
-        title: 'Norway · 5× World Champion',
+        title: 'Norway, five-time World Champion',
         opening: 'Catalan & Sicilian Najdorf',
         bio: 'World No. 1 since July 2011 with the highest recorded rating in history (2882) and a 125-game unbeaten classical streak.',
         img: '/assets/images/a5893af6d372dfebc277c6951223fc90--magnus-carlsen-chess-players.jpg',
@@ -432,7 +432,7 @@
       hikaru: {
         name: 'Hikaru Nakamura',
         rating: '2816',
-        title: 'USA · 5× US Champion',
+        title: 'USA, five-time US Champion',
         opening: "King's Indian & London System",
         bio: 'Five-time United States Champion, Fischer Random World Champion, and one of the sharpest blitz calculators of the modern era.',
         img: '/assets/images/Nakamura_Hikaru_(29290269410)_(cropped)_(cropped).jpg',
@@ -441,7 +441,7 @@
       ding: {
         name: 'Ding Liren',
         rating: '2816',
-        title: 'China · 17th World Champion',
+        title: 'China, 17th World Champion',
         opening: 'Catalan & English Opening',
         bio: "Crowned the 17th World Chess Champion in Astana 2023—becoming China's first undisputed classical world titleholder.",
         img: '/assets/images/Ding_Liren_in_2023_(cropped).jpg',

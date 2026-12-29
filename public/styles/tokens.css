@@ -6,6 +6,10 @@
   --bg-hover: #222228;
   --bg-stage: #050507;
 
+  /* Board squares */
+  --sq-light: #d8d2c4;
+  --sq-dark: #7d776c;
+
   /* Crisp Hairlines */
   --border-hairline: #232329;
   --border-strong: #383842;
@@ -13,8 +17,8 @@
 
   /* Typography */
   --text-primary: #f3f1eb;
-  --text-secondary: #9c9a93;
-  --text-muted: #686660;
+  --text-secondary: #aeaba3;
+  --text-muted: #8b8880;
   --text-inverse: #09090b;
 
   /* Refined Accents */
@@ -26,19 +30,19 @@
   --accent-crimson-dim: rgba(201, 74, 74, 0.16);
 
   /* Fonts */
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Archivo', 'Segoe UI', sans-serif;
+  --font-sans: 'Archivo', 'Segoe UI', sans-serif;
+  --font-mono: 'Archivo', 'Segoe UI', sans-serif;
 
   /* Fluid Scale */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.35rem;
   --text-2xl: clamp(1.5rem, 2.2vw, 2rem);
   --text-3xl: clamp(2rem, 3.2vw, 2.75rem);
-  --text-hero: clamp(3rem, 7vw, 5.75rem);
+  --text-hero: clamp(3.25rem, 8.5vw, 7.5rem);
 
   /* Layout & Spacing */
   --container-max: 1240px;

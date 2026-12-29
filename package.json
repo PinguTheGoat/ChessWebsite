@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Chess educational website (Firebase hosting)",
   "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
     "dev": "firebase emulators:start --only hosting",
     "serve": "firebase serve",
     "preview": "firebase hosting:channel:deploy ui-revamp --expires 7d",

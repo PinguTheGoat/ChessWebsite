@@ -4,23 +4,24 @@
 
 ## Description
 
-> This is a 11th Grade final project about chess. You can Play with a both, play with your friends (offline), watch video about chess and learn about the best players on Chess.
+> This began as an 11th grade final project about chess. Play the computer or a friend on a 3D board, review your games, watch opening lessons, and learn about top players.
 
-## Installation
+## Run it locally
 
-> Detail the installation process required to set up the Chess Website. Include any dependencies, software requirements, or specific configurations needed.
+> There is no build step. Serve the `public` folder with any static server, for example:
+>
+> `python -m http.server 8765 --directory public`
+>
+> Then open http://localhost:8765. The lesson videos are not in the repository.
 
-> 1.  Clone the repository: `git clone [repository URL]`
-> 2.  Install dependencies: `npm install` or `pip install -r requirements.txt`
-> 3.  Configure the database (if applicable).
-> 4.  Run migrations (if applicable).
+## Tests
 
-## Usage
+> `npm test` (Node 22 or newer) checks the rules, clock, engine queue, game review and opponents.
 
-> *   Click the website link on the about section.
-> *   Upon clicking, hover the card to see the whole website.
-> *   Scroll down and explore the whole website.
-> *   Hover Cards to view contents.
+## Where things are
+
+> *   `public/games/shared`: the game itself, used by both modes
+> *   `public/pages`, `public/styles`, `public/scripts`: the other pages
 
 ## Contributing
 

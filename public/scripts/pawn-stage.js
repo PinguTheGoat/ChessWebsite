@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createSet } from '/games/shared/pieces3d.js';
 
 const canvas = document.getElementById('pawn-stage-canvas');
 const preloader = document.getElementById('site-preloader');
@@ -22,7 +23,7 @@ const DESKTOP_KEYS = [
 ];
 
 const MOBILE_KEYS = [
-  { p: 0.0,  x: 0.0, y: -0.35, z: -1.2, rotY: 0.0,            rotZ: -0.04, scale: 0.72, halo: 0.0 },
+  { p: 0.0,  x: 0.0, y: -0.95, z: -1.2, rotY: 0.0,            rotZ: -0.04, scale: 0.8, halo: 0.0 },
   { p: 0.25, x: 0.0, y: 0.15,  z: -1.3, rotY: Math.PI * 1.1,  rotZ: 0.06,  scale: 0.7,  halo: 0.0 },
   { p: 0.52, x: 0.0, y: -0.25, z: -1.5, rotY: Math.PI * 2.2,  rotZ: -0.05, scale: 0.66, halo: 0.0 },
   { p: 0.78, x: 0.0, y: 0.2,   z: -1.35,rotY: Math.PI * 3.3,  rotZ: 0.04,  scale: 0.7,  halo: 0.12 },
@@ -109,20 +110,6 @@ function initPawnStage(canvasEl) {
   scene.add(coolFill);
 
   // Materials
-  const matObsidian = new THREE.MeshPhysicalMaterial({
-    color: 0x16161a,
-    metalness: 0.42,
-    roughness: 0.22,
-    clearcoat: 0.5,
-    clearcoatRoughness: 0.18,
-  });
-
-  const matBrass = new THREE.MeshStandardMaterial({
-    color: 0xc8a45d,
-    metalness: 0.92,
-    roughness: 0.2,
-  });
-
   const matHalo = new THREE.MeshStandardMaterial({
     color: 0xc8a45d,
     metalness: 0.9,
@@ -137,48 +124,16 @@ function initPawnStage(canvasEl) {
   pawnRig.add(pawnMeshGroup);
   scene.add(pawnRig);
 
-  // Sculptural 64-segment Staunton Pawn Lathe Profile
-  const profile = [
-    [0.0, -1.25],
-    [0.72, -1.25],
-    [0.72, -1.12],
-    [0.64, -1.04],
-    [0.67, -0.94],
-    [0.54, -0.82],
-    [0.44, -0.62],
-    [0.34, -0.25],
-    [0.25, 0.22],
-    [0.21, 0.52],
-    [0.38, 0.62],
-    [0.38, 0.69],
-    [0.24, 0.74],
-    [0.2, 0.84],
-    [0.36, 0.98],
-    [0.42, 1.18],
-    [0.35, 1.38],
-    [0.2, 1.5],
-    [0.0, 1.54],
-  ].map(([r, y]) => new THREE.Vector2(r, y));
-
-  const pawnBody = new THREE.Mesh(new THREE.LatheGeometry(profile, 64), matObsidian);
+  // The same pawn as the 3D board, enlarged
+  const pawnBody = createSet(THREE).make('p', 'b');
+  pawnBody.scale.setScalar(2.75);
+  pawnBody.position.y = -1.2;
   pawnMeshGroup.add(pawnBody);
-
-  // Brass Base Inlay Ring
-  const baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.022, 16, 64), matBrass);
-  baseRing.rotation.x = Math.PI / 2;
-  baseRing.position.y = -1.08;
-  pawnMeshGroup.add(baseRing);
-
-  // Brass Neck Collar Ring
-  const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.022, 16, 64), matBrass);
-  collarRing.rotation.x = Math.PI / 2;
-  collarRing.position.y = 0.655;
-  pawnMeshGroup.add(collarRing);
 
   // Promotion Halo Ring (smoothly scales & fades in near bottom)
   const promoHalo = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.016, 16, 64), matHalo);
   promoHalo.rotation.x = Math.PI / 2 - 0.22;
-  promoHalo.position.y = 1.62;
+  promoHalo.position.y = 1.22;
   promoHalo.scale.setScalar(0.7);
   pawnMeshGroup.add(promoHalo);
 
@@ -243,7 +198,7 @@ function initPawnStage(canvasEl) {
   if (prefersReducedMotion) {
     finishPreloaderImmediately();
     const isDesktop = window.innerWidth >= 960;
-    pawnRig.position.set(isDesktop ? 1.35 : 0, -0.15, isDesktop ? 0.35 : -1.2);
+    pawnRig.position.set(isDesktop ? 1.35 : 0, isDesktop ? -0.15 : -0.95, isDesktop ? 0.35 : -1.2);
     pawnRig.scale.setScalar(isDesktop ? 1.18 : 0.72);
     pawnMeshGroup.rotation.y = -0.45;
     renderer.render(scene, camera);
